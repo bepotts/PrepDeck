@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "go-cli": {
+      "commit": "e25b517bbd0c11db35f75a83a14f18848c1abdb0",
+      "computedHash": "f3d9397fc3de96aac94901daaf8f7548241aeaf99711bfbe50d41dbdc02d582e",
+      "skillPath": "skills/(architecture)/go-cli/SKILL.md",
+      "source": "eduardo-sl/go-agent-skills",
+      "sourceType": "github"
+    },
+    "golang-base-practices": {
+      "commit": "26426d2b6ab9cb21d5cf5973a57a4406503573ee",
+      "computedHash": "91c1f3f3af0dd89c33b072e4e3421935006fe5f85893238b161d893d372f827b",
+      "skillPath": "SKILL.md",
+      "source": "cexll/golang-base-practices-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
