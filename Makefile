@@ -1,3 +1,4 @@
+# This file provides commands for running, building, checking, and cleaning prepDeck.
 .PHONY: run build test vet fmt clean
 
 run:

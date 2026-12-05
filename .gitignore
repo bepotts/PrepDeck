@@ -1,3 +1,4 @@
+# This file excludes build outputs, coverage artifacts, and local system files from Git.
 /bin/
 /coverage.out
 /coverage.html
