@@ -3,6 +3,7 @@ package cli
 
 import (
 	"fmt"
+	"math/rand/v2"
 
 	"charm.land/huh/v2"
 	"github.com/spf13/cobra"
@@ -44,6 +45,28 @@ func NewCommand() *cobra.Command {
 			}
 			_, err := fmt.Fprintf(cmd.OutOrStdout(), "prepDeck: %s\n", topic)
 			return err
+		},
+	})
+	root.AddCommand(&cobra.Command{
+		Use:   "draw",
+		Short: "Draw three challenges",
+		Args:  cobra.NoArgs,
+		// RunE prints three distinct, randomly selected challenge strings.
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			challenges := []string{
+				"Reverse a string",
+				"Implement a stack",
+				"Find a duplicate in a list",
+				"Traverse a binary tree",
+				"Merge two sorted lists",
+				"Check whether a word is a palindrome",
+			}
+			for _, index := range rand.Perm(len(challenges))[:3] {
+				if _, err := fmt.Fprintln(cmd.OutOrStdout(), challenges[index]); err != nil {
+					return err
+				}
+			}
+			return nil
 		},
 	})
 	return root

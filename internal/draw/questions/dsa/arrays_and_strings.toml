@@ -1,0 +1,82 @@
+# Defines array and string practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "arrays"
+
+[[question]]
+id = "dsa-arrays-001"
+title = "Two Sum"
+difficulty = "easy"
+description = """
+Given an array of integers and a target integer,
+return the indices of two numbers that add up
+to the target.
+"""
+tags = ["arrays", "hash-map"]
+url = "https://leetcode.com/problems/two-sum/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-arrays-002"
+title = "Contains Duplicate"
+difficulty = "easy"
+description = """
+Determine whether an integer array contains
+any repeated value. Return true when a duplicate
+exists and false when all values are unique.
+"""
+tags = ["arrays", "hash-set"]
+url = "https://leetcode.com/problems/contains-duplicate/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-arrays-003"
+title = "Best Time to Buy and Sell Stock"
+difficulty = "easy"
+description = """
+Given daily stock prices, find the largest profit
+from one purchase followed by a sale on a later day.
+Return zero if no profitable trade is possible.
+"""
+tags = ["arrays", "greedy"]
+url = "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+estimated_minutes = 20
+
+[[question]]
+id = "dsa-arrays-004"
+title = "Valid Anagram"
+difficulty = "easy"
+description = """
+Given two strings of lowercase English letters,
+determine whether rearranging the letters of one
+can produce the other, using every letter once.
+"""
+tags = ["strings", "hash-map"]
+url = "https://leetcode.com/problems/valid-anagram/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-arrays-005"
+title = "Product of Array Except Self"
+difficulty = "medium"
+description = """
+Build an array where each position contains the
+product of all input values except the value at
+that position. Use linear time and no division.
+"""
+tags = ["arrays", "prefix-product"]
+url = "https://leetcode.com/problems/product-of-array-except-self/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-arrays-006"
+title = "Longest Substring Without Repeating Characters"
+difficulty = "medium"
+description = """
+Given a string, return the maximum length of a
+contiguous substring whose characters are all
+distinct. Return zero for an empty string.
+"""
+tags = ["strings", "sliding-window", "hash-map"]
+url = "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+estimated_minutes = 30

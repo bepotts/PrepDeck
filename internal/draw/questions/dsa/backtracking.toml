@@ -1,0 +1,66 @@
+# Defines backtracking practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "backtracking"
+
+[[question]]
+id = "dsa-backtracking-001"
+title = "Subsets"
+difficulty = "medium"
+description = """
+Given distinct integers, generate every possible subset,
+including the empty subset. Return each subset exactly once.
+"""
+tags = ["backtracking", "arrays"]
+url = "https://leetcode.com/problems/subsets/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-backtracking-002"
+title = "Permutations"
+difficulty = "medium"
+description = """
+Generate every ordering of an array of distinct integers. Each
+ordering must use every input value exactly once.
+"""
+tags = ["backtracking", "arrays"]
+url = "https://leetcode.com/problems/permutations/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-backtracking-003"
+title = "Combination Sum"
+difficulty = "medium"
+description = """
+Find all unique combinations of distinct positive candidates
+that total a target. Each candidate may be used any number of
+times.
+"""
+tags = ["backtracking", "arrays"]
+url = "https://leetcode.com/problems/combination-sum/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-backtracking-004"
+title = "Generate Parentheses"
+difficulty = "medium"
+description = """
+Given n pairs of parentheses, generate every distinct string in
+which the parentheses are correctly balanced.
+"""
+tags = ["backtracking", "strings"]
+url = "https://leetcode.com/problems/generate-parentheses/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-backtracking-005"
+title = "Word Search"
+difficulty = "medium"
+description = """
+Determine whether a word can be traced through horizontally or
+vertically adjacent grid cells. A cell may be used only once per
+path.
+"""
+tags = ["backtracking", "matrix"]
+url = "https://leetcode.com/problems/word-search/"
+estimated_minutes = 30

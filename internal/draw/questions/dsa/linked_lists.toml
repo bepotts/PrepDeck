@@ -1,0 +1,65 @@
+# Defines linked lists practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "linked_lists"
+
+[[question]]
+id = "dsa-linked-lists-001"
+title = "Reverse Linked List"
+difficulty = "easy"
+description = """
+Reverse a singly linked list and return its new head.
+"""
+tags = ["linked-lists", "pointers"]
+url = "https://leetcode.com/problems/reverse-linked-list/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-linked-lists-002"
+title = "Merge Two Sorted Lists"
+difficulty = "easy"
+description = """
+Combine two ascending sorted linked lists by relinking their
+nodes into one ascending sorted list.
+"""
+tags = ["linked-lists", "pointers"]
+url = "https://leetcode.com/problems/merge-two-sorted-lists/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-linked-lists-003"
+title = "Remove Nth Node From End of List"
+difficulty = "medium"
+description = """
+Remove the nth node counted from the end of a singly linked list
+and return the resulting head.
+"""
+tags = ["linked-lists", "two-pointers"]
+url = "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-linked-lists-004"
+title = "Add Two Numbers"
+difficulty = "medium"
+description = """
+Add two nonnegative integers stored as linked lists of digits in
+reverse order. Return their sum in the same linked-list
+representation.
+"""
+tags = ["linked-lists", "arithmetic"]
+url = "https://leetcode.com/problems/add-two-numbers/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-linked-lists-005"
+title = "Copy List with Random Pointer"
+difficulty = "medium"
+description = """
+Deep-copy a linked list whose nodes have next and random
+pointers. All copied pointers must reference copied nodes or
+null.
+"""
+tags = ["linked-lists", "hash-map"]
+url = "https://leetcode.com/problems/copy-list-with-random-pointer/"
+estimated_minutes = 30
