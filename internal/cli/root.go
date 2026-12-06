@@ -8,6 +8,7 @@ import (
 	"charm.land/huh/v2"
 	"github.com/spf13/cobra"
 
+	"prepdeck/internal/draw"
 	"prepdeck/internal/tui"
 	"prepdeck/internal/version"
 )
@@ -49,24 +50,19 @@ func NewCommand() *cobra.Command {
 	})
 	root.AddCommand(&cobra.Command{
 		Use:   "draw",
-		Short: "Draw three challenges",
+		Short: "Draw a random question from the question bank",
 		Args:  cobra.NoArgs,
-		// RunE prints three distinct, randomly selected challenge strings.
+		// RunE loads the bank and prints one uniformly selected question.
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			challenges := []string{
-				"Reverse a string",
-				"Implement a stack",
-				"Find a duplicate in a list",
-				"Traverse a binary tree",
-				"Merge two sorted lists",
-				"Check whether a word is a palindrome",
+			questions, err := draw.Load()
+			if err != nil {
+				return err
 			}
-			for _, index := range rand.Perm(len(challenges))[:3] {
-				if _, err := fmt.Fprintln(cmd.OutOrStdout(), challenges[index]); err != nil {
-					return err
-				}
+			if len(questions) == 0 {
+				return fmt.Errorf("question bank is empty")
 			}
-			return nil
+			question := questions[rand.IntN(len(questions))]
+			return printQuestion(cmd.OutOrStdout(), question)
 		},
 	})
 	return root
