@@ -71,6 +71,7 @@ jobs:
           done
           (cd dist && sha256sum ./*.tar.gz ./*.zip > checksums.txt)
       - name: Publish release
+        if: ${{ !env.ACT }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
