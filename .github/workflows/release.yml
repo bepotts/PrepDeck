@@ -1,0 +1,84 @@
+# Tests and packages tagged versions, then publishes binaries and checksums to GitHub Releases.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Package and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Validate release tag
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then
+            printf 'Expected a semantic version tag, received: %s\n' "$RELEASE_TAG"
+            exit 1
+          fi
+      - name: Verify dependencies
+        run: go mod verify
+      - name: Vet
+        run: go vet ./...
+      - name: Unit tests
+        run: go test -race ./...
+      - name: Scan dependencies
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - name: Package binaries
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          CGO_ENABLED: '0'
+        run: |
+          mkdir -p dist
+          for target_os in linux darwin windows; do
+            for target_arch in amd64 arm64; do
+              binary=prepdeck
+              if [ "$target_os" = windows ]; then
+                binary=prepdeck.exe
+              fi
+              archive="prepdeck_${RELEASE_TAG}_${target_os}_${target_arch}"
+              staging="$RUNNER_TEMP/$archive"
+              mkdir -p "$staging"
+              GOOS="$target_os" GOARCH="$target_arch" go build -trimpath \
+                -ldflags "-s -w -X prepdeck/internal/version.Version=${RELEASE_TAG#v}" \
+                -o "$staging/$binary" ./cmd/prepdeck
+              if [ "$target_os" = windows ]; then
+                zip -j "dist/$archive.zip" "$staging/$binary"
+              else
+                tar -czf "dist/$archive.tar.gz" -C "$staging" "$binary"
+              fi
+            done
+          done
+          (cd dist && sha256sum ./*.tar.gz ./*.zip > checksums.txt)
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          options=(--verify-tag --generate-notes --title "$RELEASE_TAG")
+          if [[ "$RELEASE_TAG" == *-* ]]; then
+            options+=(--prerelease)
+          fi
+          gh release create "$RELEASE_TAG" dist/* "${options[@]}"
+

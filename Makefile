@@ -1,5 +1,5 @@
 # This file provides commands for running, building, checking, and cleaning prepDeck.
-.PHONY: run build test vet fmt clean
+.PHONY: run build test vet fmt check clean
 
 build:
 	go build -o bin/prepdeck ./cmd/prepdeck
@@ -15,6 +15,10 @@ vet:
 
 fmt:
 	gofmt -w .
+
+check:
+	$(MAKE) fmt
+	$(MAKE) vet
 
 clean:
 	go clean
