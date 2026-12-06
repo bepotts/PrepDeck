@@ -8,13 +8,15 @@ import (
 	"github.com/spf13/cobra"
 
 	"prepdeck/internal/tui"
+	"prepdeck/internal/version"
 )
 
 // NewCommand builds the prepDeck command tree.
 func NewCommand() *cobra.Command {
 	root := &cobra.Command{
 		Use:           "prepdeck",
-		Short:         "prepDeck — your terminal preparation companion",
+		Version:       version.Version,
+		Short:         "prepDeck — Draw your next challenge",
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
