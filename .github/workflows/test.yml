@@ -30,16 +30,28 @@ jobs:
         with:
           go-version-file: go.mod
           cache-dependency-path: go.sum
-      - name: Check formatting
-        shell: bash
+      - name: Check formatting (Linux and macOS)
+        if: runner.os != 'Windows'
         run: |
           files=$(gofmt -l cmd internal)
           if [ -n "$files" ]; then
             printf 'Go files need formatting:\n%s\n' "$files"
             exit 1
           fi
+      - name: Check formatting (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          $files = gofmt -l cmd internal
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+          if ($files) {
+            Write-Output "Go files need formatting:"
+            Write-Output $files
+            exit 1
+          }
       - name: Vet
         run: go vet ./...
       - name: Unit tests
-        run: go test -race -coverprofile=coverage.out ./...
+        run: go test -race "-coverprofile=coverage.out" ./...
 
