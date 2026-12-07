@@ -1,0 +1,67 @@
+# Defines dynamic programming practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "dynamic_programming"
+
+[[question]]
+id = "dsa-dynamic-programming-001"
+title = "Climbing Stairs"
+difficulty = "easy"
+description = """
+Count distinct ways to climb n stairs when each move climbs
+either one step or two steps.
+"""
+tags = ["dynamic-programming", "counting"]
+url = "https://leetcode.com/problems/climbing-stairs/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-dynamic-programming-002"
+title = "House Robber"
+difficulty = "medium"
+description = """
+Choose houses along a street to maximize stolen money. Adjacent
+houses cannot both be robbed.
+"""
+tags = ["dynamic-programming", "arrays"]
+url = "https://leetcode.com/problems/house-robber/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-dynamic-programming-003"
+title = "Coin Change"
+difficulty = "medium"
+description = """
+Find the fewest coins needed to form a target amount using
+unlimited copies of given positive denominations. Return -1 if
+the amount cannot be formed.
+"""
+tags = ["dynamic-programming", "unbounded-knapsack"]
+url = "https://leetcode.com/problems/coin-change/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-dynamic-programming-004"
+title = "Longest Increasing Subsequence"
+difficulty = "medium"
+description = """
+Return the length of the longest strictly increasing subsequence
+of an integer array. Selected elements must preserve their
+original order.
+"""
+tags = ["dynamic-programming", "arrays"]
+url = "https://leetcode.com/problems/longest-increasing-subsequence/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-dynamic-programming-005"
+title = "Longest Common Subsequence"
+difficulty = "medium"
+description = """
+Find the length of the longest sequence that appears in the same
+order in both input strings. Its characters need not be
+contiguous.
+"""
+tags = ["dynamic-programming", "strings"]
+url = "https://leetcode.com/problems/longest-common-subsequence/"
+estimated_minutes = 30

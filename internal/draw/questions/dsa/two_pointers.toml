@@ -1,0 +1,67 @@
+# Defines two pointers practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "two_pointers"
+
+[[question]]
+id = "dsa-two-pointers-001"
+title = "Valid Palindrome"
+difficulty = "easy"
+description = """
+Determine whether a string reads the same forward and backward
+after ignoring non-alphanumeric characters and treating letters
+case-insensitively.
+"""
+tags = ["two-pointers", "strings"]
+url = "https://leetcode.com/problems/valid-palindrome/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-two-pointers-002"
+title = "Two Sum II - Input Array Is Sorted"
+difficulty = "medium"
+description = """
+Find the two numbers in a sorted array that sum to a target.
+Return their one-based indices using constant extra space;
+assume exactly one solution.
+"""
+tags = ["two-pointers", "arrays"]
+url = "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-two-pointers-003"
+title = "3Sum"
+difficulty = "medium"
+description = """
+Return all unique triplets of values from distinct indices in an
+integer array whose sum is zero.
+"""
+tags = ["two-pointers", "sorting"]
+url = "https://leetcode.com/problems/3sum/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-two-pointers-004"
+title = "Container With Most Water"
+difficulty = "medium"
+description = """
+Choose two vertical lines from an array of heights to maximize
+the water held between them. The container width is the distance
+between their indices.
+"""
+tags = ["two-pointers", "arrays"]
+url = "https://leetcode.com/problems/container-with-most-water/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-two-pointers-005"
+title = "Move Zeroes"
+difficulty = "easy"
+description = """
+Move every zero to the end of an array in place while preserving
+the relative order of all nonzero values.
+"""
+tags = ["two-pointers", "arrays"]
+url = "https://leetcode.com/problems/move-zeroes/"
+estimated_minutes = 15

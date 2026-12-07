@@ -1,0 +1,67 @@
+# Defines hashtables practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "hashtables"
+
+[[question]]
+id = "dsa-hashtables-001"
+title = "Group Anagrams"
+difficulty = "medium"
+description = """
+Group input strings by whether they contain the same letters
+with the same frequencies. Return the groups in any order.
+"""
+tags = ["hashtables", "strings"]
+url = "https://leetcode.com/problems/group-anagrams/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-hashtables-002"
+title = "Ransom Note"
+difficulty = "easy"
+description = """
+Determine whether a ransom note can be formed from magazine
+letters. Each letter occurrence in the magazine may be used at
+most once.
+"""
+tags = ["hashtables", "strings"]
+url = "https://leetcode.com/problems/ransom-note/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-hashtables-003"
+title = "Isomorphic Strings"
+difficulty = "easy"
+description = """
+Determine whether one string can be transformed into another
+with a consistent one-to-one character mapping that preserves
+character positions.
+"""
+tags = ["hashtables", "strings"]
+url = "https://leetcode.com/problems/isomorphic-strings/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-hashtables-004"
+title = "Longest Consecutive Sequence"
+difficulty = "medium"
+description = """
+Find the length of the longest run of consecutive integer values
+in an unsorted array. Use expected linear time.
+"""
+tags = ["hashtables", "arrays"]
+url = "https://leetcode.com/problems/longest-consecutive-sequence/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-hashtables-005"
+title = "Valid Sudoku"
+difficulty = "medium"
+description = """
+Check whether filled cells of a partially completed Sudoku board
+obey row, column, and 3 by 3 box uniqueness rules. Empty cells
+do not need to be solved.
+"""
+tags = ["hashtables", "matrix"]
+url = "https://leetcode.com/problems/valid-sudoku/"
+estimated_minutes = 30

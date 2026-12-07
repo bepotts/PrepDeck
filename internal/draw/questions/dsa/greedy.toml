@@ -1,0 +1,69 @@
+# Defines greedy practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "greedy"
+
+[[question]]
+id = "dsa-greedy-001"
+title = "Assign Cookies"
+difficulty = "easy"
+description = """
+Assign at most one cookie to each child. A child is satisfied
+when the cookie size meets their greed factor; maximize the
+number satisfied.
+"""
+tags = ["greedy", "sorting"]
+url = "https://leetcode.com/problems/assign-cookies/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-greedy-002"
+title = "Jump Game"
+difficulty = "medium"
+description = """
+Each array value gives the maximum forward jump length from that
+position. Determine whether the last index can be reached from
+the first.
+"""
+tags = ["greedy", "arrays"]
+url = "https://leetcode.com/problems/jump-game/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-greedy-003"
+title = "Jump Game II"
+difficulty = "medium"
+description = """
+Each array value gives a maximum forward jump length. Return the
+fewest jumps needed to reach the last index, assuming it is
+reachable.
+"""
+tags = ["greedy", "arrays"]
+url = "https://leetcode.com/problems/jump-game-ii/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-greedy-004"
+title = "Gas Station"
+difficulty = "medium"
+description = """
+Find a starting station that permits a full circular trip using
+the supplied gas amounts and travel costs. Return -1 if no start
+works.
+"""
+tags = ["greedy", "arrays"]
+url = "https://leetcode.com/problems/gas-station/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-greedy-005"
+title = "Partition Labels"
+difficulty = "medium"
+description = """
+Split a string into as many contiguous parts as possible so each
+letter appears in only one part. Return the lengths of the
+parts.
+"""
+tags = ["greedy", "strings"]
+url = "https://leetcode.com/problems/partition-labels/"
+estimated_minutes = 30

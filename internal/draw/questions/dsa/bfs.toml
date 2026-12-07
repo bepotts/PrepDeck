@@ -1,0 +1,69 @@
+# Defines bfs practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "bfs"
+
+[[question]]
+id = "dsa-bfs-001"
+title = "Binary Tree Level Order Traversal"
+difficulty = "medium"
+description = """
+Return the values of a binary tree grouped by depth, visiting
+each level from left to right.
+"""
+tags = ["bfs", "trees"]
+url = "https://leetcode.com/problems/binary-tree-level-order-traversal/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-bfs-002"
+title = "Rotting Oranges"
+difficulty = "medium"
+description = """
+Each minute, rotten oranges spoil fresh oranges in adjacent
+horizontal or vertical cells. Find when all oranges rot, or
+return -1 if impossible.
+"""
+tags = ["bfs", "matrix"]
+url = "https://leetcode.com/problems/rotting-oranges/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-bfs-003"
+title = "Shortest Path in Binary Matrix"
+difficulty = "medium"
+description = """
+Find the shortest clear path from the top-left to bottom-right
+cell of a square binary grid. Allow eight-direction moves and
+count visited cells; return -1 if unreachable.
+"""
+tags = ["bfs", "matrix"]
+url = "https://leetcode.com/problems/shortest-path-in-binary-matrix/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-bfs-004"
+title = "Open the Lock"
+difficulty = "medium"
+description = """
+Starting at 0000, turn one wheel one step per move on a four-
+wheel combination lock. Find the fewest moves to a target while
+avoiding forbidden combinations, or return -1.
+"""
+tags = ["bfs", "shortest-path"]
+url = "https://leetcode.com/problems/open-the-lock/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-bfs-005"
+title = "Word Ladder"
+difficulty = "hard"
+description = """
+Find the length of the shortest word transformation sequence
+from a start word to an end word. Change one letter per step,
+require each new word in the dictionary, and return zero if
+impossible.
+"""
+tags = ["bfs", "strings"]
+url = "https://leetcode.com/problems/word-ladder/"
+estimated_minutes = 45
