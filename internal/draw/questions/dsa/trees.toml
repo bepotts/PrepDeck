@@ -1,0 +1,65 @@
+# Defines trees practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "trees"
+
+[[question]]
+id = "dsa-trees-001"
+title = "Maximum Depth of Binary Tree"
+difficulty = "easy"
+description = """
+Return the number of nodes on the longest path from the root of
+a binary tree to a leaf. An empty tree has depth zero.
+"""
+tags = ["trees", "recursion"]
+url = "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-trees-002"
+title = "Invert Binary Tree"
+difficulty = "easy"
+description = """
+Swap the left and right children at every node of a binary tree
+and return the root of the resulting tree.
+"""
+tags = ["trees", "recursion"]
+url = "https://leetcode.com/problems/invert-binary-tree/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-trees-003"
+title = "Diameter of Binary Tree"
+difficulty = "easy"
+description = """
+Return the largest number of edges on a path between any two
+nodes in a binary tree. The path need not pass through the root.
+"""
+tags = ["trees", "recursion"]
+url = "https://leetcode.com/problems/diameter-of-binary-tree/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-trees-004"
+title = "Validate Binary Search Tree"
+difficulty = "medium"
+description = """
+Determine whether each node in a binary tree is strictly greater
+than every value in its left subtree and strictly smaller than
+every value in its right subtree.
+"""
+tags = ["trees", "binary-search-tree"]
+url = "https://leetcode.com/problems/validate-binary-search-tree/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-trees-005"
+title = "Lowest Common Ancestor of a Binary Tree"
+difficulty = "medium"
+description = """
+Given two distinct nodes present in a binary tree, return their
+deepest shared ancestor. A node may be its own ancestor.
+"""
+tags = ["trees", "recursion"]
+url = "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/"
+estimated_minutes = 30

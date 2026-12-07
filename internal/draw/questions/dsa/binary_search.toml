@@ -1,0 +1,66 @@
+# Defines binary search practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "binary_search"
+
+[[question]]
+id = "dsa-binary-search-001"
+title = "Binary Search"
+difficulty = "easy"
+description = """
+Locate a target in an ascending sorted integer array in
+logarithmic time. Return its index, or -1 when absent.
+"""
+tags = ["binary-search", "arrays"]
+url = "https://leetcode.com/problems/binary-search/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-binary-search-002"
+title = "Search Insert Position"
+difficulty = "easy"
+description = """
+Given a sorted array of distinct integers, return the target
+index or the position where it should be inserted. Use
+logarithmic time.
+"""
+tags = ["binary-search", "arrays"]
+url = "https://leetcode.com/problems/search-insert-position/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-binary-search-003"
+title = "Search in Rotated Sorted Array"
+difficulty = "medium"
+description = """
+Find a target in a rotated ascending array of distinct integers
+in logarithmic time. Return its index, or -1 when absent.
+"""
+tags = ["binary-search", "arrays"]
+url = "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-binary-search-004"
+title = "Find Minimum in Rotated Sorted Array"
+difficulty = "medium"
+description = """
+Return the smallest value in a rotated ascending array of
+distinct integers. Use logarithmic time.
+"""
+tags = ["binary-search", "arrays"]
+url = "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-binary-search-005"
+title = "Koko Eating Bananas"
+difficulty = "medium"
+description = """
+Choose the smallest integer eating speed that lets Koko finish
+all banana piles within h hours. She works on only one pile per
+hour.
+"""
+tags = ["binary-search", "search-on-answer"]
+url = "https://leetcode.com/problems/koko-eating-bananas/"
+estimated_minutes = 30

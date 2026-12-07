@@ -1,0 +1,66 @@
+# Defines stacks and queues practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "stacks_and_queues"
+
+[[question]]
+id = "dsa-stacks-and-queues-001"
+title = "Valid Parentheses"
+difficulty = "easy"
+description = """
+Determine whether a string of round, square, and curly brackets
+is correctly nested and every opening bracket has a matching
+closing bracket.
+"""
+tags = ["stacks-and-queues", "strings"]
+url = "https://leetcode.com/problems/valid-parentheses/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-stacks-and-queues-002"
+title = "Min Stack"
+difficulty = "medium"
+description = """
+Design a stack supporting push, pop, top, and retrieval of the
+minimum value, with every operation taking constant time.
+"""
+tags = ["stacks-and-queues", "design"]
+url = "https://leetcode.com/problems/min-stack/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-stacks-and-queues-003"
+title = "Implement Queue using Stacks"
+difficulty = "easy"
+description = """
+Implement a first-in-first-out queue with push, pop, peek, and
+empty operations using only stacks.
+"""
+tags = ["stacks-and-queues", "design"]
+url = "https://leetcode.com/problems/implement-queue-using-stacks/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-stacks-and-queues-004"
+title = "Daily Temperatures"
+difficulty = "medium"
+description = """
+For each daily temperature, return the number of days until a
+warmer temperature occurs. Use zero when no warmer day follows.
+"""
+tags = ["stacks-and-queues", "monotonic-stack"]
+url = "https://leetcode.com/problems/daily-temperatures/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-stacks-and-queues-005"
+title = "Evaluate Reverse Polish Notation"
+difficulty = "medium"
+description = """
+Evaluate a valid postfix expression containing integers and the
+four basic arithmetic operators. Integer division truncates
+toward zero.
+"""
+tags = ["stacks-and-queues", "arithmetic"]
+url = "https://leetcode.com/problems/evaluate-reverse-polish-notation/"
+estimated_minutes = 30
