@@ -1,0 +1,2 @@
+# Keeps text file line endings consistent across platforms and preserves binary files.
+* text=auto eol=lf

@@ -2,7 +2,8 @@
 .PHONY: run build test vet fmt check clean act-list act-build act-test act-security act-codeql act-release act-ci act-all
 
 ACT ?= act
-ACT_IMAGE ?= catthehacker/ubuntu:act-latest
+# Uses Ubuntu 22.04 to avoid newer GNU tar syscall failures under AMD64 emulation.
+ACT_IMAGE ?= catthehacker/ubuntu:act-22.04
 ACT_ARCH ?= linux/amd64
 # Pass extra act options, for example ACT_ARGS=--dryrun.
 ACT_ARGS ?=
