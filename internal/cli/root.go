@@ -16,10 +16,10 @@ func NewCommand() *cobra.Command {
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
-	root.PersistentFlags().String("data-dir", "data", "Directory containing the questions/ TOML bank")
 	root.AddCommand(newDrawCommand())
 	root.AddCommand(newSessionCommand())
 	root.AddCommand(newCheckCommand())
 	root.AddCommand(newLoadCommand())
+	root.AddCommand(newCompleteCommand())
 	return root
 }

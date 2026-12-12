@@ -13,6 +13,24 @@ import (
 	"prepdeck/internal/util"
 )
 
+// printSessionQuestionHeader colors the question number and its completion status.
+func printSessionQuestionHeader(output io.Writer, number int, completed bool) error {
+	writer := colorprofile.NewWriter(output, os.Environ())
+	if os.Getenv("NO_COLOR") != "" {
+		writer.Profile = colorprofile.NoTTY
+	}
+	heading := lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("75"))
+	status, color := "Pending", "214"
+	if completed {
+		status, color = "Completed", "114"
+	}
+	statusStyle := lipgloss.NewStyle().Foreground(lipgloss.Color(color))
+	_, err := fmt.Fprintf(writer, "%s\n%s %s\n",
+		heading.Render(fmt.Sprintf("Question %d", number)),
+		statusStyle.Bold(true).Render("Status:"), statusStyle.Render(status))
+	return err
+}
+
 // printQuestion writes each question field on a labeled line with its own color.
 func printQuestion(output io.Writer, question util.Question) error {
 	writer := colorprofile.NewWriter(output, os.Environ())

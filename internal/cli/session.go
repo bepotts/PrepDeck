@@ -2,7 +2,9 @@
 package cli
 
 import (
+	"cmp"
 	"fmt"
+	"slices"
 
 	"prepdeck/internal/draw"
 	"prepdeck/internal/session"
@@ -45,18 +47,7 @@ func runSession(cmd *cobra.Command, _ []string) error {
 	message := "Returning to previous session"
 	if id == 0 {
 		message = "Starting a new session"
-		dataDir, err := cmd.Flags().GetString("data-dir")
-		if err != nil {
-			return err
-		}
-		questions, err := util.Load(dataDir)
-		if err != nil {
-			return err
-		}
-		if len(questions) < 3 {
-			return fmt.Errorf("a session requires at least three questions in the bank")
-		}
-		selected, err = draw.Select(questions, 3)
+		selected, err = draw.FromDatabase(cmd.Context(), database, 3)
 		if err != nil {
 			return err
 		}
@@ -65,10 +56,18 @@ func runSession(cmd *cobra.Command, _ []string) error {
 			return err
 		}
 	}
+	completed, err := session.CompletedQuestions(cmd.Context(), database, id)
+	if err != nil {
+		return err
+	}
 	if _, err := fmt.Fprintf(cmd.OutOrStdout(), "%s (Session %d)\n\n", message, id); err != nil {
 		return err
 	}
-	for _, question := range selected {
+	slices.SortFunc(selected, compareSessionQuestions)
+	for i, question := range selected {
+		if err := printSessionQuestionHeader(cmd.OutOrStdout(), i+1, completed[question.ID]); err != nil {
+			return err
+		}
 		if err := printQuestion(cmd.OutOrStdout(), question); err != nil {
 			return err
 		}
@@ -77,4 +76,9 @@ func runSession(cmd *cobra.Command, _ []string) error {
 		}
 	}
 	return nil
+}
+
+// compareSessionQuestions keeps question numbering stable when a session is resumed.
+func compareSessionQuestions(a, b util.Question) int {
+	return cmp.Compare(a.ID, b.ID)
 }
