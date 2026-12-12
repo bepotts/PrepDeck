@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net/url"
 	"path/filepath"
+	"strings"
 
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
@@ -101,7 +102,12 @@ func openDatabase(path string) (*gorm.DB, func() error, error) {
 	if err != nil {
 		return nil, nil, fmt.Errorf("resolve database path: %w", err)
 	}
-	u := url.URL{Scheme: "file", Path: filepath.ToSlash(absolutePath)}
+	// A leading slash keeps Windows drive letters in the URI path rather than its authority.
+	uriPath := filepath.ToSlash(absolutePath)
+	if !strings.HasPrefix(uriPath, "/") {
+		uriPath = "/" + uriPath
+	}
+	u := url.URL{Scheme: "file", Path: uriPath}
 	query := u.Query()
 	query.Set("mode", "rw")
 	query.Set("_pragma", "foreign_keys(1)")
