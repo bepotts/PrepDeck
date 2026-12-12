@@ -1,5 +1,10 @@
-# This file provides commands for running, building, checking, and cleaning prepDeck.
+# This file provides commands for building, checking, migrating, and running prepDeck.
 .PHONY: run build test vet fmt check clean act-list act-build act-test act-security act-codeql act-release act-ci act-all
+.PHONY: migrate-diff migrate-preview migrate-apply migrate-status
+
+ATLAS ?= atlas
+ATLAS_ENV ?= local
+MIGRATION_NAME ?= initial_schema
 
 ACT ?= act
 # Uses Ubuntu 22.04 to avoid newer GNU tar syscall failures under AMD64 emulation.
@@ -13,9 +18,9 @@ ACT_FLAGS = --platform ubuntu-latest=$(ACT_IMAGE) --container-architecture $(ACT
 build:
 	go build -o bin/prepdeck ./cmd/prepdeck
 
-# Runs prepDeck directly from source.
+# Runs prepDeck directly from source, forwarding optional ARGS to the CLI.
 run:
-	go run ./cmd/prepdeck
+	go run ./cmd/prepdeck $(ARGS)
 
 # Runs unit tests for every Go package.
 test:
@@ -33,6 +38,22 @@ fmt:
 check:
 	$(MAKE) fmt
 	$(MAKE) vet
+
+# Generates a migration from sql/; override MIGRATION_NAME for subsequent changes.
+migrate-diff:
+	$(ATLAS) migrate diff "$(MIGRATION_NAME)" --env "$(ATLAS_ENV)"
+
+# Previews pending migrations without applying them to the target database.
+migrate-preview:
+	$(ATLAS) migrate apply --env "$(ATLAS_ENV)" --dry-run
+
+# Applies pending migrations to the configured database.
+migrate-apply:
+	$(ATLAS) migrate apply --env "$(ATLAS_ENV)"
+
+# Shows which migrations have been applied and which remain pending.
+migrate-status:
+	$(ATLAS) migrate status --env "$(ATLAS_ENV)"
 
 # Lists available jobs without starting containers.
 act-list:

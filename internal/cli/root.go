@@ -4,13 +4,10 @@ package cli
 import (
 	"fmt"
 	"math/rand/v2"
-
-	"charm.land/huh/v2"
-	"github.com/spf13/cobra"
-
 	"prepdeck/internal/draw"
-	"prepdeck/internal/tui"
 	"prepdeck/internal/version"
+
+	"github.com/spf13/cobra"
 )
 
 // NewCommand builds the prepDeck command tree.
@@ -23,47 +20,24 @@ func NewCommand() *cobra.Command {
 		SilenceErrors: true,
 	}
 	root.AddCommand(&cobra.Command{
-		Use:   "tui",
-		Short: "Open the prepDeck terminal UI",
-		Args:  cobra.NoArgs,
-		// RunE starts the UI with the command's cancellation context.
-		RunE: func(cmd *cobra.Command, _ []string) error {
-			return tui.Run(cmd.Context())
-		},
-	})
-	root.AddCommand(&cobra.Command{
-		Use:   "prompt",
-		Short: "Try an interactive preparation prompt",
-		Args:  cobra.NoArgs,
-		// RunE runs the topic form and writes the submitted topic to the output.
-		RunE: func(cmd *cobra.Command, _ []string) error {
-			var topic string
-			form := huh.NewForm(huh.NewGroup(
-				huh.NewInput().Title("What are you preparing for?").Value(&topic),
-			))
-			if err := form.Run(); err != nil {
-				return err
-			}
-			_, err := fmt.Fprintf(cmd.OutOrStdout(), "prepDeck: %s\n", topic)
-			return err
-		},
-	})
-	root.AddCommand(&cobra.Command{
 		Use:   "draw",
 		Short: "Draw a random question from the question bank",
 		Args:  cobra.NoArgs,
-		// RunE loads the bank and prints one uniformly selected question.
-		RunE: func(cmd *cobra.Command, _ []string) error {
-			questions, err := draw.Load()
-			if err != nil {
-				return err
-			}
-			if len(questions) == 0 {
-				return fmt.Errorf("question bank is empty")
-			}
-			question := questions[rand.IntN(len(questions))]
-			return printQuestion(cmd.OutOrStdout(), question)
-		},
+		RunE:  runDraw,
 	})
+	root.AddCommand(newSessionCommand())
 	return root
+}
+
+// runDraw loads the bank and prints one uniformly selected question.
+func runDraw(cmd *cobra.Command, _ []string) error {
+	questions, err := draw.Load()
+	if err != nil {
+		return err
+	}
+	if len(questions) == 0 {
+		return fmt.Errorf("question bank is empty")
+	}
+	question := questions[rand.IntN(len(questions))]
+	return printQuestion(cmd.OutOrStdout(), question)
 }

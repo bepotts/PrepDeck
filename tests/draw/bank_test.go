@@ -1,7 +1,8 @@
 // This file verifies embedded question loading and invalid-bank error handling.
-package draw
+package draw_test
 
 import (
+	"prepdeck/internal/draw"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -9,7 +10,7 @@ import (
 
 // TestLoad verifies that the bundled questions retain their file metadata.
 func TestLoad(t *testing.T) {
-	questions, err := Load()
+	questions, err := draw.Load()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -42,7 +43,7 @@ func TestLoadBankErrors(t *testing.T) {
 		// runCase verifies the diagnostic for one invalid TOML document.
 		t.Run(tc.name, func(t *testing.T) {
 			files := fstest.MapFS{"questions/test.toml": {Data: []byte(tc.content)}}
-			questions, err := loadBank(files)
+			questions, err := draw.LoadFS(files)
 			if err == nil || !strings.Contains(err.Error(), tc.want) || questions != nil {
 				t.Fatalf("loadBank() = %v, %v; want nil and error containing %q", questions, err, tc.want)
 			}
@@ -56,7 +57,7 @@ func TestLoadBankNested(t *testing.T) {
 		"questions/other/nested/topic.toml": {Data: []byte("schema_version = 1\ncategory = 'other'\ntopic = 'nested'\n[[question]]\nid = 'nested-001'\n")},
 		"questions/notes.txt":               {Data: []byte("not TOML")},
 	}
-	questions, err := loadBank(files)
+	questions, err := draw.LoadFS(files)
 	if err != nil || len(questions) != 1 {
 		t.Fatalf("loadBank() = %v, %v; want one question", questions, err)
 	}

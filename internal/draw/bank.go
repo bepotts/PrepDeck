@@ -16,11 +16,12 @@ var questionFiles embed.FS
 
 // Load reads all embedded question files recursively in lexical filename order.
 func Load() ([]Question, error) {
-	return loadBank(questionFiles)
+	return LoadFS(questionFiles)
 }
 
-// loadBank decodes TOML files and rejects unsupported schemas or duplicate IDs.
-func loadBank(files fs.FS) ([]Question, error) {
+// LoadFS loads question TOML files from a filesystem rooted at a questions directory.
+// It rejects unsupported schemas and duplicate question IDs.
+func LoadFS(files fs.FS) ([]Question, error) {
 	var questions []Question
 	seen := make(map[string]string)
 	// visitFile adds each TOML document's questions while preserving its topic metadata.
