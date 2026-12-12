@@ -2,7 +2,9 @@
 package database
 
 import (
+	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
@@ -14,6 +16,7 @@ import (
 	"prepdeck/internal/models"
 	"prepdeck/internal/util"
 	"strings"
+	"time"
 )
 
 // Open opens the existing SQLite database without applying migrations.
@@ -31,6 +34,8 @@ func Open(path string) (*gorm.DB, func() error, error) {
 	query := u.Query()
 	query.Set("mode", "rw")
 	query.Set("_pragma", "foreign_keys(1)")
+	query.Add("_pragma", "busy_timeout(1000)")
+	query.Set("_txlock", "immediate")
 	u.RawQuery = query.Encode()
 	db, err := sql.Open("sqlite", u.String())
 	if err != nil {
@@ -44,6 +49,28 @@ func Open(path string) (*gorm.DB, func() error, error) {
 		return nil, nil, fmt.Errorf("open existing database (apply Atlas migrations first): %w", err)
 	}
 	return orm, db.Close, nil
+}
+
+// WriteTransaction serializes SQLite writers and retries transient lock errors with cancellation.
+// The callback must reset attempt-local state because a rolled-back attempt may be retried.
+func WriteTransaction(ctx context.Context, db *gorm.DB, write func(*gorm.DB) error) error {
+	for attempt := 0; ; attempt++ {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		err := db.WithContext(ctx).Transaction(write)
+		var sqliteError interface{ Code() int }
+		if err == nil || attempt == 4 || !errors.As(err, &sqliteError) || (sqliteError.Code()&255 != 5 && sqliteError.Code()&255 != 6) {
+			return err
+		}
+		timer := time.NewTimer(time.Duration(attempt+1) * 25 * time.Millisecond)
+		select {
+		case <-ctx.Done():
+			timer.Stop()
+			return ctx.Err()
+		case <-timer.C:
+		}
+	}
 }
 
 // SaveQuestion reuses existing metadata and questions without overwriting saved prompts.

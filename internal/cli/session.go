@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"slices"
 
-	"prepdeck/internal/draw"
 	"prepdeck/internal/session"
 	"prepdeck/internal/util"
 
@@ -36,25 +35,13 @@ func runSession(cmd *cobra.Command, _ []string) error {
 	if err != nil {
 		return err
 	}
-	var id int64
-	var selected []util.Question
-	if !forceNew {
-		id, selected, err = session.Unfinished(cmd.Context(), database)
-		if err != nil {
-			return err
-		}
+	id, selected, created, err := session.Start(cmd.Context(), database, forceNew)
+	if err != nil {
+		return err
 	}
 	message := "Returning to previous session"
-	if id == 0 {
+	if created {
 		message = "Starting a new session"
-		selected, err = draw.FromDatabase(cmd.Context(), database, 3)
-		if err != nil {
-			return err
-		}
-		id, err = session.Create(cmd.Context(), database, selected)
-		if err != nil {
-			return err
-		}
 	}
 	completed, err := session.CompletedQuestions(cmd.Context(), database, id)
 	if err != nil {

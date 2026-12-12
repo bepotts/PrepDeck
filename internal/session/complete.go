@@ -30,7 +30,7 @@ func CompletedQuestions(ctx context.Context, path string, sessionID int64) (map[
 	return completed, nil
 }
 
-// Complete marks a one-based question in the latest unfinished session as completed.
+// Complete marks a one-based question in the current session as completed without falling back to older sessions.
 // Repeating a completion preserves its original completion timestamp.
 func Complete(ctx context.Context, path string, number int) (int64, bool, error) {
 	if number < 1 {
@@ -45,12 +45,16 @@ func Complete(ctx context.Context, path string, number int) (int64, bool, error)
 	var finished bool
 	// completeQuestion updates the question and session together or rolls back both.
 	completeQuestion := func(tx *gorm.DB) error {
-		err := tx.Where("completed = ? AND finished_at IS NULL", false).Order("id DESC").First(&record).Error
+		record, finished = models.Session{}, false
+		err := tx.Order("id DESC").First(&record).Error
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return fmt.Errorf("no unfinished session; start one with session")
 		}
 		if err != nil {
 			return fmt.Errorf("find current session: %w", err)
+		}
+		if record.Completed || record.FinishedAt != nil {
+			return fmt.Errorf("session %d is already complete; start a new session with session", record.ID)
 		}
 		var links []models.SessionQuestion
 		if err := tx.Where("session_id = ?", record.ID).Order("question_id").Find(&links).Error; err != nil {
@@ -84,7 +88,7 @@ func Complete(ctx context.Context, path string, number int) (int64, bool, error)
 		}
 		return nil
 	}
-	if err := db.WithContext(ctx).Transaction(completeQuestion); err != nil {
+	if err := database.WriteTransaction(ctx, db, completeQuestion); err != nil {
 		return 0, false, err
 	}
 	return record.ID, finished, nil

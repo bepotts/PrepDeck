@@ -21,5 +21,7 @@ func NewCommand() *cobra.Command {
 	root.AddCommand(newCheckCommand())
 	root.AddCommand(newLoadCommand())
 	root.AddCommand(newCompleteCommand())
+	root.AddCommand(newTUICommand())
+	root.AddCommand(newPromptCommand())
 	return root
 }

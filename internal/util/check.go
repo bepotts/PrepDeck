@@ -15,37 +15,8 @@ import (
 
 // CheckDirectory recursively validates TOML files and collects errors across the directory.
 func CheckDirectory(directory string) (int, error) {
-	info, err := os.Stat(directory)
-	if err != nil {
-		return 0, fmt.Errorf("read directory %s: %w", directory, err)
-	}
-	if !info.IsDir() {
-		return 0, fmt.Errorf("%s is not a directory", directory)
-	}
-	count := 0
-	var failures []error
-	// visitFile validates TOML files while continuing past individual file errors.
-	visitFile := func(path string, entry fs.DirEntry, walkErr error) error {
-		if walkErr != nil {
-			failures = append(failures, fmt.Errorf("read %s: %w", path, walkErr))
-			return nil
-		}
-		if entry.IsDir() || !strings.EqualFold(filepath.Ext(path), ".toml") {
-			return nil
-		}
-		count++
-		if err := CheckFile(path); err != nil {
-			failures = append(failures, err)
-		}
-		return nil
-	}
-	if err := filepath.WalkDir(directory, visitFile); err != nil {
-		failures = append(failures, err)
-	}
-	if count == 0 {
-		failures = append(failures, fmt.Errorf("%s: no TOML files found", directory))
-	}
-	return count, errors.Join(failures...)
+	_, count, err := readDirectory(directory)
+	return count, err
 }
 
 // CheckFile validates schema version, metadata, and every question without modifying the file.
@@ -69,13 +40,20 @@ func ReadFile(filename string) ([]Question, error) {
 
 // ReadDirectory validates all TOML files before returning questions and rejects duplicate IDs across files.
 func ReadDirectory(directory string) ([]Question, error) {
+	questions, _, err := readDirectory(directory)
+	return questions, err
+}
+
+// readDirectory supplies shared validation and cross-file duplicate detection for check and load.
+func readDirectory(directory string) ([]Question, int, error) {
 	info, err := os.Stat(directory)
 	if err != nil {
-		return nil, fmt.Errorf("read directory %s: %w", directory, err)
+		return nil, 0, fmt.Errorf("read directory %s: %w", directory, err)
 	}
 	if !info.IsDir() {
-		return nil, fmt.Errorf("%s is not a directory", directory)
+		return nil, 0, fmt.Errorf("%s is not a directory", directory)
 	}
+	count := 0
 	var questions []Question
 	var failures []error
 	seen := make(map[string]string)
@@ -88,6 +66,7 @@ func ReadDirectory(directory string) ([]Question, error) {
 		if entry.IsDir() || !strings.EqualFold(filepath.Ext(path), ".toml") {
 			return nil
 		}
+		count++
 		loaded, err := ReadFile(path)
 		if err != nil {
 			failures = append(failures, err)
@@ -106,12 +85,12 @@ func ReadDirectory(directory string) ([]Question, error) {
 		failures = append(failures, err)
 	}
 	if len(failures) > 0 {
-		return nil, errors.Join(failures...)
+		return nil, count, errors.Join(failures...)
 	}
 	if len(questions) == 0 {
-		return nil, fmt.Errorf("%s: no TOML files found", directory)
+		return nil, 0, fmt.Errorf("%s: no TOML files found", directory)
 	}
-	return questions, nil
+	return questions, count, nil
 }
 
 // readDocument decodes and validates one complete question document.

@@ -142,4 +142,14 @@ func TestCompleteCommand(t *testing.T) {
 	if older.Completed || older.FinishedAt != nil {
 		t.Fatal("changed unrelated session")
 	}
+	if out, err := runComplete("3"); err == nil || !strings.Contains(err.Error(), "already complete") || out != "" {
+		t.Fatalf("completion retry should reject the finished current session: output=%q error=%v", out, err)
+	}
+	if err := db.Model(&models.QuestionCompletion{}).Where("session_id = ?", 1).Count(&count).Error; err != nil || count != 0 {
+		t.Fatalf("completion retry modified the older session: count=%d error=%v", count, err)
+	}
+	id, _, created, err := session.Start(context.Background(), path, false)
+	if err != nil || !created || id != 3 {
+		t.Fatalf("starting after completion should create a session: id=%d created=%v error=%v", id, created, err)
+	}
 }

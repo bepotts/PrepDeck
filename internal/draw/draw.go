@@ -4,6 +4,7 @@ package draw
 import (
 	"context"
 	"fmt"
+	"gorm.io/gorm"
 	"math/rand/v2"
 
 	"prepdeck/internal/database"
@@ -18,8 +19,13 @@ func FromDatabase(ctx context.Context, path string, count int) ([]util.Question,
 		return nil, err
 	}
 	defer closeDB()
+	return FromDB(db.WithContext(ctx), count)
+}
+
+// FromDB selects questions using the caller's connection or transaction.
+func FromDB(db *gorm.DB, count int) ([]util.Question, error) {
 	var records []models.Question
-	if err := db.WithContext(ctx).Preload("Category").Preload("Topic").Order("id").Find(&records).Error; err != nil {
+	if err := db.Preload("Category").Preload("Topic").Order("id").Find(&records).Error; err != nil {
 		return nil, fmt.Errorf("read questions (apply Atlas migrations first): %w", err)
 	}
 	if len(records) < count {

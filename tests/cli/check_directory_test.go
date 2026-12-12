@@ -3,11 +3,13 @@ package cli_test
 
 import (
 	"bytes"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
 	"prepdeck/internal/cli"
+	"prepdeck/internal/util"
 )
 
 // TestCheckDirectory verifies recursive checks, both flags, and failures across multiple files.
@@ -41,6 +43,34 @@ func TestCheckDirectory(t *testing.T) {
 		command.SetArgs(args)
 		if err := command.Execute(); err == nil {
 			t.Fatalf("expected failure for %v", args)
+		}
+	}
+}
+
+// TestCheckDirectoryDuplicateIDs verifies check and load reject the same cross-file duplicates.
+func TestCheckDirectoryDuplicateIDs(t *testing.T) {
+	directory := t.TempDir()
+	data, err := os.ReadFile(filepath.Join("..", "test_files", "good", "arrays.toml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"first.toml", "second.toml"} {
+		if err := os.WriteFile(filepath.Join(directory, name), data, 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	_, importErr := util.ReadDirectory(directory)
+	if importErr == nil {
+		t.Fatal("expected import validation to reject duplicate IDs")
+	}
+	for _, flag := range []string{"-d", "--directory"} {
+		var output bytes.Buffer
+		cmd := cli.NewCommand()
+		cmd.SetOut(&output)
+		cmd.SetArgs([]string{"check", flag, directory})
+		err := cmd.Execute()
+		if err == nil || err.Error() != importErr.Error() || !strings.Contains(err.Error(), "duplicate question ID") || output.Len() != 0 {
+			t.Fatalf("check and import disagree: output=%q check=%v import=%v", output.String(), err, importErr)
 		}
 	}
 }
