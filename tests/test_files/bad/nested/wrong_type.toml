@@ -1,0 +1,13 @@
+# Uses a string for estimated_minutes to test typed TOML decoding recursively.
+schema_version = 1
+category = "dsa"
+topic = "arrays"
+
+[[question]]
+id = "test-wrong-type-001"
+title = "Find the maximum"
+difficulty = "easy"
+description = "Return the largest number in an array."
+tags = ["arrays"]
+url = "https://example.com/questions/maximum"
+estimated_minutes = "ten"

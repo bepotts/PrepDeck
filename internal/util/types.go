@@ -1,5 +1,5 @@
 // This file defines the question bank data models and TOML document structure.
-package draw
+package util
 
 // Question contains a practice prompt and the topic metadata from its source file.
 type Question struct {

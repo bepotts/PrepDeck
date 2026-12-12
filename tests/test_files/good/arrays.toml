@@ -1,0 +1,13 @@
+# Provides a valid question document for file and directory validation tests.
+schema_version = 1
+category = "dsa"
+topic = "arrays"
+
+[[question]]
+id = "test-arrays-001"
+title = "Find the maximum"
+difficulty = "easy"
+description = "Return the largest number in a nonempty array."
+tags = ["arrays"]
+url = "https://example.com/questions/maximum"
+estimated_minutes = 10

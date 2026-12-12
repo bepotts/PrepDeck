@@ -14,14 +14,14 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 	"gorm.io/gorm/logger"
-	"prepdeck/internal/draw"
 	"prepdeck/internal/models"
+	"prepdeck/internal/util"
 
 	_ "modernc.org/sqlite"
 )
 
 // Unfinished returns the latest unfinished session and its saved questions, if any.
-func Unfinished(ctx context.Context, path string) (int64, []draw.Question, error) {
+func Unfinished(ctx context.Context, path string) (int64, []util.Question, error) {
 	db, closeDB, err := openDatabase(path)
 	if err != nil {
 		return 0, nil, err
@@ -43,10 +43,10 @@ func Unfinished(ctx context.Context, path string) (int64, []draw.Question, error
 	if len(links) != 3 {
 		return 0, nil, fmt.Errorf("session %d has %d questions, expected three", record.ID, len(links))
 	}
-	questions := make([]draw.Question, 0, len(links))
+	questions := make([]util.Question, 0, len(links))
 	for _, link := range links {
 		q := link.Question
-		questions = append(questions, draw.Question{
+		questions = append(questions, util.Question{
 			ID: q.ID, Title: q.Title, Difficulty: q.Difficulty, Description: q.Description,
 			Tags: q.Tags, URL: q.URL, EstimatedMinutes: q.EstimatedMinutes,
 			Category: q.Category.Name, Topic: q.Topic.Name,
@@ -56,7 +56,7 @@ func Unfinished(ctx context.Context, path string) (int64, []draw.Question, error
 }
 
 // Create saves three distinct questions and their session atomically without migrating the database.
-func Create(ctx context.Context, path string, questions []draw.Question) (int64, error) {
+func Create(ctx context.Context, path string, questions []util.Question) (int64, error) {
 	if len(questions) != 3 {
 		return 0, fmt.Errorf("a session requires exactly three questions")
 	}
@@ -127,7 +127,7 @@ func openDatabase(path string) (*gorm.DB, func() error, error) {
 }
 
 // saveQuestion reuses existing metadata and questions without overwriting saved prompts.
-func saveQuestion(tx *gorm.DB, q draw.Question) error {
+func saveQuestion(tx *gorm.DB, q util.Question) error {
 	category := models.Category{Name: q.Category}
 	if err := tx.Where("name = ?", q.Category).FirstOrCreate(&category).Error; err != nil {
 		return fmt.Errorf("save category: %w", err)

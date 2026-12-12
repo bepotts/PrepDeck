@@ -3,10 +3,10 @@ package cli
 
 import (
 	"fmt"
-	"math/rand/v2"
 
 	"prepdeck/internal/draw"
 	"prepdeck/internal/session"
+	"prepdeck/internal/util"
 
 	"github.com/spf13/cobra"
 )
@@ -35,7 +35,7 @@ func runSession(cmd *cobra.Command, _ []string) error {
 		return err
 	}
 	var id int64
-	var selected []draw.Question
+	var selected []util.Question
 	if !forceNew {
 		id, selected, err = session.Unfinished(cmd.Context(), database)
 		if err != nil {
@@ -45,15 +45,21 @@ func runSession(cmd *cobra.Command, _ []string) error {
 	message := "Returning to previous session"
 	if id == 0 {
 		message = "Starting a new session"
-		questions, err := draw.Load()
+		dataDir, err := cmd.Flags().GetString("data-dir")
+		if err != nil {
+			return err
+		}
+		questions, err := util.Load(dataDir)
 		if err != nil {
 			return err
 		}
 		if len(questions) < 3 {
 			return fmt.Errorf("a session requires at least three questions in the bank")
 		}
-		indices := rand.Perm(len(questions))
-		selected = []draw.Question{questions[indices[0]], questions[indices[1]], questions[indices[2]]}
+		selected, err = draw.Select(questions, 3)
+		if err != nil {
+			return err
+		}
 		id, err = session.Create(cmd.Context(), database, selected)
 		if err != nil {
 			return err

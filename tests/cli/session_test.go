@@ -38,7 +38,7 @@ func TestSessionCommand(t *testing.T) {
 	var output bytes.Buffer
 	cmd := cli.NewCommand()
 	cmd.SetOut(&output)
-	cmd.SetArgs([]string{"session", "--database", path})
+	cmd.SetArgs([]string{"session", "--database", path, "--data-dir", "../../data"})
 	if err := cmd.Execute(); err != nil {
 		t.Fatal(err)
 	}
@@ -75,7 +75,7 @@ func TestSessionCommand(t *testing.T) {
 		var result bytes.Buffer
 		command := cli.NewCommand()
 		command.SetOut(&result)
-		args := []string{"session", "--database", path}
+		args := []string{"session", "--database", path, "--data-dir", "../../data"}
 		if forceNew {
 			args = append(args, "--new")
 		}

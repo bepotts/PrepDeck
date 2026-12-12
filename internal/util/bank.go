@@ -1,22 +1,19 @@
-// This file loads the embedded TOML question bank across all preparation topics.
-package draw
+// This file loads the on-disk TOML question bank across all preparation topics.
+package util
 
 import (
 	"bytes"
-	"embed"
 	"fmt"
 	"io/fs"
+	"os"
 	"path"
 
 	"github.com/pelletier/go-toml/v2"
 )
 
-//go:embed questions
-var questionFiles embed.FS
-
-// Load reads all embedded question files recursively in lexical filename order.
-func Load() ([]Question, error) {
-	return LoadFS(questionFiles)
+// Load reads TOML files from the questions subdirectory of dataDir in lexical order.
+func Load(dataDir string) ([]Question, error) {
+	return LoadFS(os.DirFS(dataDir))
 }
 
 // LoadFS loads question TOML files from a filesystem rooted at a questions directory.

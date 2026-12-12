@@ -1,10 +1,7 @@
-// This file defines prepDeck's CLI commands and interactive preparation prompt.
+// This file builds the root CLI command and registers its subcommands.
 package cli
 
 import (
-	"fmt"
-	"math/rand/v2"
-	"prepdeck/internal/draw"
 	"prepdeck/internal/version"
 
 	"github.com/spf13/cobra"
@@ -19,25 +16,9 @@ func NewCommand() *cobra.Command {
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
-	root.AddCommand(&cobra.Command{
-		Use:   "draw",
-		Short: "Draw a random question from the question bank",
-		Args:  cobra.NoArgs,
-		RunE:  runDraw,
-	})
+	root.PersistentFlags().String("data-dir", "data", "Directory containing the questions/ TOML bank")
+	root.AddCommand(newDrawCommand())
 	root.AddCommand(newSessionCommand())
+	root.AddCommand(newCheckCommand())
 	return root
-}
-
-// runDraw loads the bank and prints one uniformly selected question.
-func runDraw(cmd *cobra.Command, _ []string) error {
-	questions, err := draw.Load()
-	if err != nil {
-		return err
-	}
-	if len(questions) == 0 {
-		return fmt.Errorf("question bank is empty")
-	}
-	question := questions[rand.IntN(len(questions))]
-	return printQuestion(cmd.OutOrStdout(), question)
 }

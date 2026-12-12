@@ -13,8 +13,8 @@ import (
 
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
-	"prepdeck/internal/draw"
 	"prepdeck/internal/models"
+	"prepdeck/internal/util"
 )
 
 // TestCreate verifies question links, metadata reuse, and rollback after a failed insert.
@@ -34,7 +34,7 @@ func TestCreate(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	bank, err := draw.Load()
+	bank, err := util.Load("../../data")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -111,7 +111,7 @@ func TestCreate(t *testing.T) {
 
 // TestCreateRejectsInvalidQuestions verifies validation before any database writes.
 func TestCreateRejectsInvalidQuestions(t *testing.T) {
-	for _, questions := range [][]draw.Question{nil, {{ID: "a"}, {ID: "a"}, {ID: "b"}}, {{ID: "a"}, {ID: "b"}, {}}} {
+	for _, questions := range [][]util.Question{nil, {{ID: "a"}, {ID: "a"}, {ID: "b"}}, {{ID: "a"}, {ID: "b"}, {}}} {
 		if _, err := session.Create(context.Background(), filepath.Join(t.TempDir(), "missing.db"), questions); err == nil {
 			t.Fatal("expected invalid questions to fail")
 		}
@@ -121,7 +121,7 @@ func TestCreateRejectsInvalidQuestions(t *testing.T) {
 // TestCreateRequiresExistingDatabase verifies that missing databases are not created implicitly.
 func TestCreateRequiresExistingDatabase(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "missing.db")
-	questions := []draw.Question{{ID: "a"}, {ID: "b"}, {ID: "c"}}
+	questions := []util.Question{{ID: "a"}, {ID: "b"}, {ID: "c"}}
 	if _, err := session.Create(context.Background(), path, questions); err == nil {
 		t.Fatal("expected missing database error")
 	}

@@ -10,11 +10,11 @@ import (
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/colorprofile"
 
-	"prepdeck/internal/draw"
+	"prepdeck/internal/util"
 )
 
 // printQuestion writes each question field on a labeled line with its own color.
-func printQuestion(output io.Writer, question draw.Question) error {
+func printQuestion(output io.Writer, question util.Question) error {
 	writer := colorprofile.NewWriter(output, os.Environ())
 	if os.Getenv("NO_COLOR") != "" {
 		writer.Profile = colorprofile.NoTTY
