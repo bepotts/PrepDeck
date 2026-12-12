@@ -18,9 +18,9 @@ ACT_FLAGS = --platform ubuntu-latest=$(ACT_IMAGE) --container-architecture $(ACT
 build:
 	go build -o bin/prepdeck ./cmd/prepdeck
 
-# Runs prepDeck directly from source.
+# Runs prepDeck directly from source, forwarding optional ARGS to the CLI.
 run:
-	go run ./cmd/prepdeck
+	go run ./cmd/prepdeck $(ARGS)
 
 # Runs unit tests for every Go package.
 test:
