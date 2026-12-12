@@ -20,5 +20,6 @@ func NewCommand() *cobra.Command {
 	root.AddCommand(newDrawCommand())
 	root.AddCommand(newSessionCommand())
 	root.AddCommand(newCheckCommand())
+	root.AddCommand(newLoadCommand())
 	return root
 }

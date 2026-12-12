@@ -29,7 +29,7 @@ func validateCheckArgs(cmd *cobra.Command, args []string) error {
 			return err
 		}
 		if directory == "" || len(args) != 0 {
-			return fmt.Errorf("use check <file> or check --directory <path>")
+			return fmt.Errorf("use %s <file> or %s --directory <path>", cmd.Name(), cmd.Name())
 		}
 		return nil
 	}

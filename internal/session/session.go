@@ -3,26 +3,19 @@ package session
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"fmt"
-	"net/url"
-	"path/filepath"
-	"strings"
 
-	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"gorm.io/gorm/logger"
+	"prepdeck/internal/database"
 	"prepdeck/internal/models"
 	"prepdeck/internal/util"
-
-	_ "modernc.org/sqlite"
 )
 
 // Unfinished returns the latest unfinished session and its saved questions, if any.
 func Unfinished(ctx context.Context, path string) (int64, []util.Question, error) {
-	db, closeDB, err := openDatabase(path)
+	db, closeDB, err := database.Open(path)
 	if err != nil {
 		return 0, nil, err
 	}
@@ -67,7 +60,7 @@ func Create(ctx context.Context, path string, questions []util.Question) (int64,
 		}
 		seen[q.ID] = true
 	}
-	db, closeDB, err := openDatabase(path)
+	db, closeDB, err := database.Open(path)
 	if err != nil {
 		return 0, err
 	}
@@ -80,7 +73,7 @@ func Create(ctx context.Context, path string, questions []util.Question) (int64,
 		}
 		links := make([]models.SessionQuestion, 0, len(questions))
 		for _, q := range questions {
-			if err := saveQuestion(tx, q); err != nil {
+			if err := database.SaveQuestion(tx, q); err != nil {
 				return err
 			}
 			links = append(links, models.SessionQuestion{SessionID: record.ID, QuestionID: q.ID})
@@ -94,59 +87,4 @@ func Create(ctx context.Context, path string, questions []util.Question) (int64,
 		return 0, fmt.Errorf("save session: %w", err)
 	}
 	return record.ID, nil
-}
-
-// openDatabase opens the existing SQLite database without applying migrations.
-func openDatabase(path string) (*gorm.DB, func() error, error) {
-	absolutePath, err := filepath.Abs(path)
-	if err != nil {
-		return nil, nil, fmt.Errorf("resolve database path: %w", err)
-	}
-	// A leading slash keeps Windows drive letters in the URI path rather than its authority.
-	uriPath := filepath.ToSlash(absolutePath)
-	if !strings.HasPrefix(uriPath, "/") {
-		uriPath = "/" + uriPath
-	}
-	u := url.URL{Scheme: "file", Path: uriPath}
-	query := u.Query()
-	query.Set("mode", "rw")
-	query.Set("_pragma", "foreign_keys(1)")
-	u.RawQuery = query.Encode()
-	db, err := sql.Open("sqlite", u.String())
-	if err != nil {
-		return nil, nil, fmt.Errorf("open session database: %w", err)
-	}
-	orm, err := gorm.Open(sqlite.New(sqlite.Config{DriverName: "sqlite", Conn: db}), &gorm.Config{
-		Logger: logger.Default.LogMode(logger.Silent),
-	})
-	if err != nil {
-		db.Close()
-		return nil, nil, fmt.Errorf("open existing database (apply Atlas migrations first): %w", err)
-	}
-	return orm, db.Close, nil
-}
-
-// saveQuestion reuses existing metadata and questions without overwriting saved prompts.
-func saveQuestion(tx *gorm.DB, q util.Question) error {
-	category := models.Category{Name: q.Category}
-	if err := tx.Where("name = ?", q.Category).FirstOrCreate(&category).Error; err != nil {
-		return fmt.Errorf("save category: %w", err)
-	}
-	topic := models.Topic{Name: q.Topic}
-	if err := tx.Where("name = ?", q.Topic).FirstOrCreate(&topic).Error; err != nil {
-		return fmt.Errorf("save topic: %w", err)
-	}
-	tags := q.Tags
-	if tags == nil {
-		tags = []string{}
-	}
-	question := models.Question{
-		ID: q.ID, Title: q.Title, Difficulty: q.Difficulty, Description: q.Description,
-		Tags: tags, URL: q.URL, EstimatedMinutes: q.EstimatedMinutes,
-		CategoryID: category.ID, TopicID: topic.ID,
-	}
-	if err := tx.Where("id = ?", q.ID).Omit(clause.Associations).FirstOrCreate(&question).Error; err != nil {
-		return fmt.Errorf("save question %s: %w", q.ID, err)
-	}
-	return nil
 }
