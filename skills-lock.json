@@ -1,5 +1,19 @@
 {
   "skills": {
+    "atlas": {
+      "commit": "151ad51ab77c0d56eb81666f25a871218325e596",
+      "computedHash": "ae599546764c1cb0d58cd564675ab2563509cc73311887445689a8c3fc393a26",
+      "skillPath": "skills/atlas/SKILL.md",
+      "source": "ariga/atlas",
+      "sourceType": "github"
+    },
+    "atlas-action": {
+      "commit": "151ad51ab77c0d56eb81666f25a871218325e596",
+      "computedHash": "5622f66df7a6ba6ceb21de88e5c8f073cf9cbe963d94331b6b7cd322621153d9",
+      "skillPath": "skills/atlas-action/SKILL.md",
+      "source": "ariga/atlas",
+      "sourceType": "github"
+    },
     "go-cli": {
       "commit": "e25b517bbd0c11db35f75a83a14f18848c1abdb0",
       "computedHash": "f3d9397fc3de96aac94901daaf8f7548241aeaf99711bfbe50d41dbdc02d582e",

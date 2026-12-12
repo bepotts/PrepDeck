@@ -1,0 +1,3 @@
+# Omits topic to test required document metadata.
+schema_version = 1
+category = "dsa"

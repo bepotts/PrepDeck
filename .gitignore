@@ -4,3 +4,7 @@
 /coverage.html
 *.test
 .DS_Store
+
+# Ignore SQLite database files
+*.sqlite
+*.db
