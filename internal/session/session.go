@@ -4,6 +4,7 @@ package session
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"net/url"
 	"path/filepath"
@@ -17,6 +18,41 @@ import (
 
 	_ "modernc.org/sqlite"
 )
+
+// Unfinished returns the latest unfinished session and its saved questions, if any.
+func Unfinished(ctx context.Context, path string) (int64, []draw.Question, error) {
+	db, closeDB, err := openDatabase(path)
+	if err != nil {
+		return 0, nil, err
+	}
+	defer closeDB()
+	db = db.WithContext(ctx)
+	var record models.Session
+	err = db.Where("completed = ? AND finished_at IS NULL", false).Order("id DESC").First(&record).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return 0, nil, nil
+	}
+	if err != nil {
+		return 0, nil, fmt.Errorf("find unfinished session: %w", err)
+	}
+	var links []models.SessionQuestion
+	if err := db.Where("session_id = ?", record.ID).Order("question_id").Preload("Question.Category").Preload("Question.Topic").Find(&links).Error; err != nil {
+		return 0, nil, fmt.Errorf("load session questions: %w", err)
+	}
+	if len(links) != 3 {
+		return 0, nil, fmt.Errorf("session %d has %d questions, expected three", record.ID, len(links))
+	}
+	questions := make([]draw.Question, 0, len(links))
+	for _, link := range links {
+		q := link.Question
+		questions = append(questions, draw.Question{
+			ID: q.ID, Title: q.Title, Difficulty: q.Difficulty, Description: q.Description,
+			Tags: q.Tags, URL: q.URL, EstimatedMinutes: q.EstimatedMinutes,
+			Category: q.Category.Name, Topic: q.Topic.Name,
+		})
+	}
+	return record.ID, questions, nil
+}
 
 // Create saves three distinct questions and their session atomically without migrating the database.
 func Create(ctx context.Context, path string, questions []draw.Question) (int64, error) {
