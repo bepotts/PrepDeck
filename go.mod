@@ -1,7 +1,7 @@
 // This file declares prepDeck's Go module, Go version, and dependencies.
 module prepdeck
 
-go 1.27.0
+go 1.27.5
 
 require (
 	charm.land/bubbles/v2 v2.2.2
@@ -40,7 +40,7 @@ require (
 	github.com/xo/terminfo v1.0.0 // indirect
 	golang.org/x/sync v0.24.0 // indirect
 	golang.org/x/sys v0.49.0 // indirect
-	golang.org/x/text v0.20.0 // indirect
+	golang.org/x/text v0.39.0 // indirect
 	modernc.org/libc v1.80.1 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.12.1 // indirect
