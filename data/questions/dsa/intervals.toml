@@ -1,0 +1,67 @@
+# Defines intervals practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "intervals"
+
+[[question]]
+id = "dsa-intervals-001"
+title = "Merge Intervals"
+difficulty = "medium"
+description = """
+Merge overlapping closed intervals and return a collection
+covering exactly the same ranges without overlaps.
+"""
+tags = ["intervals", "sorting"]
+url = "https://leetcode.com/problems/merge-intervals/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-intervals-002"
+title = "Insert Interval"
+difficulty = "medium"
+description = """
+Insert a new closed interval into a sorted collection of
+nonoverlapping intervals. Merge any overlaps and preserve sorted
+order.
+"""
+tags = ["intervals", "arrays"]
+url = "https://leetcode.com/problems/insert-interval/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-intervals-003"
+title = "Non-overlapping Intervals"
+difficulty = "medium"
+description = """
+Return the fewest intervals that must be removed so the
+remaining intervals do not overlap. Intervals that only share an
+endpoint are allowed.
+"""
+tags = ["intervals", "greedy"]
+url = "https://leetcode.com/problems/non-overlapping-intervals/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-intervals-004"
+title = "Minimum Number of Arrows to Burst Balloons"
+difficulty = "medium"
+description = """
+Each balloon occupies a closed horizontal interval. Choose the
+fewest vertical arrow positions so every balloon is hit by at
+least one arrow.
+"""
+tags = ["intervals", "greedy"]
+url = "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-intervals-005"
+title = "Interval List Intersections"
+difficulty = "medium"
+description = """
+Given two sorted lists of pairwise disjoint closed intervals,
+return every interval in their intersection.
+"""
+tags = ["intervals", "two-pointers"]
+url = "https://leetcode.com/problems/interval-list-intersections/"
+estimated_minutes = 30

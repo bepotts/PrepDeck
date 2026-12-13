@@ -1,0 +1,65 @@
+# Defines heaps practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "heaps"
+
+[[question]]
+id = "dsa-heaps-001"
+title = "Kth Largest Element in an Array"
+difficulty = "medium"
+description = """
+Return the kth largest element in an unsorted integer array,
+counting duplicate occurrences separately.
+"""
+tags = ["heaps", "arrays"]
+url = "https://leetcode.com/problems/kth-largest-element-in-an-array/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-heaps-002"
+title = "Last Stone Weight"
+difficulty = "easy"
+description = """
+Repeatedly smash the two heaviest stones. Equal stones
+disappear; otherwise keep their weight difference. Return the
+final weight, or zero if none remain.
+"""
+tags = ["heaps", "simulation"]
+url = "https://leetcode.com/problems/last-stone-weight/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-heaps-003"
+title = "K Closest Points to Origin"
+difficulty = "medium"
+description = """
+Return the k points with the smallest Euclidean distances to the
+origin. The output may use any order.
+"""
+tags = ["heaps", "geometry"]
+url = "https://leetcode.com/problems/k-closest-points-to-origin/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-heaps-004"
+title = "Merge k Sorted Lists"
+difficulty = "hard"
+description = """
+Merge k ascending sorted linked lists into one ascending sorted
+linked list.
+"""
+tags = ["heaps", "linked-lists"]
+url = "https://leetcode.com/problems/merge-k-sorted-lists/"
+estimated_minutes = 45
+
+[[question]]
+id = "dsa-heaps-005"
+title = "Find Median from Data Stream"
+difficulty = "hard"
+description = """
+Design a structure that accepts integers one at a time and
+returns the median of all values added so far.
+"""
+tags = ["heaps", "data-stream"]
+url = "https://leetcode.com/problems/find-median-from-data-stream/"
+estimated_minutes = 45

@@ -1,0 +1,67 @@
+# Defines topological sort practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "topological_sort"
+
+[[question]]
+id = "dsa-topological-sort-001"
+title = "Course Schedule"
+difficulty = "medium"
+description = """
+Given course prerequisites, determine whether every course can
+be completed without violating the dependency rules.
+"""
+tags = ["topological-sort", "graphs"]
+url = "https://leetcode.com/problems/course-schedule/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-topological-sort-002"
+title = "Course Schedule II"
+difficulty = "medium"
+description = """
+Return an order for taking all courses that respects their
+prerequisites. Return an empty array when no valid order exists.
+"""
+tags = ["topological-sort", "graphs"]
+url = "https://leetcode.com/problems/course-schedule-ii/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-topological-sort-003"
+title = "Find Eventual Safe States"
+difficulty = "medium"
+description = """
+In a directed graph, return the vertices from which every
+possible path eventually ends at a terminal vertex. List the
+vertices in ascending order.
+"""
+tags = ["topological-sort", "graphs"]
+url = "https://leetcode.com/problems/find-eventual-safe-states/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-topological-sort-004"
+title = "Parallel Courses III"
+difficulty = "hard"
+description = """
+Courses have durations and prerequisite dependencies forming a
+directed acyclic graph. Find the minimum completion time when
+any number of eligible courses may run in parallel.
+"""
+tags = ["topological-sort", "dynamic-programming"]
+url = "https://leetcode.com/problems/parallel-courses-iii/"
+estimated_minutes = 45
+
+[[question]]
+id = "dsa-topological-sort-005"
+title = "Sort Items by Groups Respecting Dependencies"
+difficulty = "hard"
+description = """
+Order items so all prerequisite items appear earlier and members
+of each assigned group stay contiguous. Ungrouped items may
+appear independently; return an empty array if impossible.
+"""
+tags = ["topological-sort", "graphs"]
+url = "https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/"
+estimated_minutes = 45

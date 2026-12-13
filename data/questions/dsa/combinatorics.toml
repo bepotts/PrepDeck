@@ -1,0 +1,66 @@
+# Defines combinatorics practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "combinatorics"
+
+[[question]]
+id = "dsa-combinatorics-001"
+title = "Unique Paths"
+difficulty = "medium"
+description = """
+Count paths from the top-left to bottom-right corner of an m by
+n grid when each move goes either right or down.
+"""
+tags = ["combinatorics", "dynamic-programming"]
+url = "https://leetcode.com/problems/unique-paths/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-combinatorics-002"
+title = "Pascal's Triangle"
+difficulty = "easy"
+description = """
+Generate the first numRows rows of Pascal's triangle, where each
+interior entry is the sum of the two entries above it.
+"""
+tags = ["combinatorics", "arrays"]
+url = "https://leetcode.com/problems/pascals-triangle/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-combinatorics-003"
+title = "Unique Binary Search Trees"
+difficulty = "medium"
+description = """
+Count structurally distinct binary search trees that store the
+values from 1 through n exactly once.
+"""
+tags = ["combinatorics", "catalan-numbers"]
+url = "https://leetcode.com/problems/unique-binary-search-trees/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-combinatorics-004"
+title = "Count All Valid Pickup and Delivery Options"
+difficulty = "hard"
+description = """
+Count valid sequences of n labeled pickup and delivery pairs.
+Every pickup must precede its matching delivery; return the
+count modulo 1000000007.
+"""
+tags = ["combinatorics", "counting"]
+url = "https://leetcode.com/problems/count-all-valid-pickup-and-delivery-options/"
+estimated_minutes = 45
+
+[[question]]
+id = "dsa-combinatorics-005"
+title = "Count Ways to Build Rooms in an Ant Colony"
+difficulty = "hard"
+description = """
+Room zero already exists, and each remaining room has a parent
+that must be built first. Count valid construction orders modulo
+1000000007.
+"""
+tags = ["combinatorics", "trees"]
+url = "https://leetcode.com/problems/count-ways-to-build-rooms-in-an-ant-colony/"
+estimated_minutes = 45

@@ -1,0 +1,67 @@
+# Defines sorting practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "sorting"
+
+[[question]]
+id = "dsa-sorting-001"
+title = "Sort an Array"
+difficulty = "medium"
+description = """
+Sort an integer array in ascending order without using built-in
+sorting functions. Achieve O(n log n) time.
+"""
+tags = ["sorting", "merge-sort"]
+url = "https://leetcode.com/problems/sort-an-array/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-sorting-002"
+title = "Sort Colors"
+difficulty = "medium"
+description = """
+Rearrange an array containing only zero, one, and two so equal
+values are grouped in ascending order. Modify the array in place
+without a library sort.
+"""
+tags = ["sorting", "three-way-partition"]
+url = "https://leetcode.com/problems/sort-colors/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-sorting-003"
+title = "Largest Number"
+difficulty = "medium"
+description = """
+Arrange nonnegative integers so their concatenation is as large
+as possible. Return the result as a string without unnecessary
+leading zeros.
+"""
+tags = ["sorting", "custom-comparator"]
+url = "https://leetcode.com/problems/largest-number/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-sorting-004"
+title = "Relative Sort Array"
+difficulty = "easy"
+description = """
+Order the first array by the distinct values listed in the
+second array. Place unlisted values afterward in ascending
+order.
+"""
+tags = ["sorting", "counting-sort"]
+url = "https://leetcode.com/problems/relative-sort-array/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-sorting-005"
+title = "Sort List"
+difficulty = "medium"
+description = """
+Sort a singly linked list in ascending order. Aim for O(n log n)
+time and constant auxiliary space.
+"""
+tags = ["sorting", "linked-lists"]
+url = "https://leetcode.com/problems/sort-list/"
+estimated_minutes = 30

@@ -1,7 +1,17 @@
+// This file starts prepDeck and reports command execution errors.
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"os"
 
+	"prepdeck/internal/cli"
+)
+
+// main executes the CLI and exits with a nonzero status if a command fails.
 func main() {
-	fmt.Println("Hello from prepDeck!")
+	if err := cli.NewCommand().Execute(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

@@ -1,0 +1,13 @@
+# Provides a nested valid document to verify recursive directory validation.
+schema_version = 1
+category = "dsa"
+topic = "strings"
+
+[[question]]
+id = "test-strings-001"
+title = "Reverse a string"
+difficulty = "easy"
+description = "Return the characters of a string in reverse order."
+tags = ["strings"]
+url = "https://example.com/questions/reverse-string"
+estimated_minutes = 15

@@ -1,0 +1,3 @@
+# Omits schema_version to test required document metadata.
+category = "dsa"
+topic = "arrays"

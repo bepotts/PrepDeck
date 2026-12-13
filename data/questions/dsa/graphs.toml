@@ -1,0 +1,67 @@
+# Defines graphs practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "graphs"
+
+[[question]]
+id = "dsa-graphs-001"
+title = "Find if Path Exists in Graph"
+difficulty = "easy"
+description = """
+Given an undirected graph and two vertices, determine whether
+any path connects the source to the destination.
+"""
+tags = ["graphs", "connectivity"]
+url = "https://leetcode.com/problems/find-if-path-exists-in-graph/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-graphs-002"
+title = "Redundant Connection"
+difficulty = "medium"
+description = """
+A tree receives one extra undirected edge. Return an edge whose
+removal restores a tree; if several qualify, choose the one
+occurring last in the input.
+"""
+tags = ["graphs", "union-find"]
+url = "https://leetcode.com/problems/redundant-connection/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-graphs-003"
+title = "Network Delay Time"
+difficulty = "medium"
+description = """
+Given directed edges with positive travel times, find how long a
+signal from a starting node takes to reach every node. Return -1
+if any node is unreachable.
+"""
+tags = ["graphs", "shortest-path"]
+url = "https://leetcode.com/problems/network-delay-time/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-graphs-004"
+title = "Min Cost to Connect All Points"
+difficulty = "medium"
+description = """
+Connect all given points with minimum total edge cost. The cost
+of an edge is the Manhattan distance between its endpoints.
+"""
+tags = ["graphs", "minimum-spanning-tree"]
+url = "https://leetcode.com/problems/min-cost-to-connect-all-points/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-graphs-005"
+title = "Is Graph Bipartite?"
+difficulty = "medium"
+description = """
+Determine whether an undirected graph can be split into two
+vertex groups so every edge connects vertices in different
+groups.
+"""
+tags = ["graphs", "graph-coloring"]
+url = "https://leetcode.com/problems/is-graph-bipartite/"
+estimated_minutes = 30

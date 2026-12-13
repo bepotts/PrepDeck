@@ -1,0 +1,66 @@
+# Defines dfs practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "dfs"
+
+[[question]]
+id = "dsa-dfs-001"
+title = "Number of Islands"
+difficulty = "medium"
+description = """
+Count groups of land cells in a binary grid. Land cells belong
+to the same island when connected horizontally or vertically.
+"""
+tags = ["dfs", "matrix"]
+url = "https://leetcode.com/problems/number-of-islands/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-dfs-002"
+title = "Max Area of Island"
+difficulty = "medium"
+description = """
+Find the largest number of horizontally or vertically connected
+land cells in a binary grid. Return zero if there is no land.
+"""
+tags = ["dfs", "matrix"]
+url = "https://leetcode.com/problems/max-area-of-island/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-dfs-003"
+title = "Flood Fill"
+difficulty = "easy"
+description = """
+Recolor the starting pixel and every horizontally or vertically
+connected pixel sharing its original color.
+"""
+tags = ["dfs", "matrix"]
+url = "https://leetcode.com/problems/flood-fill/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-dfs-004"
+title = "Surrounded Regions"
+difficulty = "medium"
+description = """
+Replace every O region fully enclosed by X cells with X.
+Preserve O cells connected horizontally or vertically to the
+board boundary.
+"""
+tags = ["dfs", "matrix"]
+url = "https://leetcode.com/problems/surrounded-regions/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-dfs-005"
+title = "Pacific Atlantic Water Flow"
+difficulty = "medium"
+description = """
+Find grid cells from which water can reach both oceans. Water
+moves horizontally or vertically to equal or lower heights; the
+oceans border opposite pairs of edges.
+"""
+tags = ["dfs", "matrix"]
+url = "https://leetcode.com/problems/pacific-atlantic-water-flow/"
+estimated_minutes = 30

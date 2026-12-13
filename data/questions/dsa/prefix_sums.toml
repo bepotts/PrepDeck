@@ -1,0 +1,66 @@
+# Defines prefix sums practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "prefix_sums"
+
+[[question]]
+id = "dsa-prefix-sums-001"
+title = "Running Sum of 1d Array"
+difficulty = "easy"
+description = """
+Return an array whose value at each index is the sum of all
+input elements from index zero through that index.
+"""
+tags = ["prefix-sums", "arrays"]
+url = "https://leetcode.com/problems/running-sum-of-1d-array/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-prefix-sums-002"
+title = "Range Sum Query - Immutable"
+difficulty = "easy"
+description = """
+Preprocess an integer array so repeated queries can return the
+sum between two inclusive indices efficiently.
+"""
+tags = ["prefix-sums", "arrays"]
+url = "https://leetcode.com/problems/range-sum-query-immutable/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-prefix-sums-003"
+title = "Find Pivot Index"
+difficulty = "easy"
+description = """
+Return the leftmost index whose elements strictly to its left
+and strictly to its right have equal sums. Return -1 if no such
+index exists.
+"""
+tags = ["prefix-sums", "arrays"]
+url = "https://leetcode.com/problems/find-pivot-index/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-prefix-sums-004"
+title = "Subarray Sum Equals K"
+difficulty = "medium"
+description = """
+Count nonempty contiguous subarrays whose sum equals k. The
+input may contain positive, negative, and zero values.
+"""
+tags = ["prefix-sums", "hash-map"]
+url = "https://leetcode.com/problems/subarray-sum-equals-k/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-prefix-sums-005"
+title = "Range Sum Query 2D - Immutable"
+difficulty = "medium"
+description = """
+Preprocess a matrix to answer repeated sum queries over
+rectangles defined by inclusive top-left and bottom-right
+coordinates.
+"""
+tags = ["prefix-sums", "matrix"]
+url = "https://leetcode.com/problems/range-sum-query-2d-immutable/"
+estimated_minutes = 30

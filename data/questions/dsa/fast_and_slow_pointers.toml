@@ -1,0 +1,67 @@
+# Defines fast and slow pointers practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "fast_and_slow_pointers"
+
+[[question]]
+id = "dsa-fast-and-slow-pointers-001"
+title = "Linked List Cycle"
+difficulty = "easy"
+description = """
+Determine whether repeatedly following next pointers in a singly
+linked list eventually revisits a node. Use constant extra
+space.
+"""
+tags = ["fast-and-slow-pointers", "linked-lists"]
+url = "https://leetcode.com/problems/linked-list-cycle/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-fast-and-slow-pointers-002"
+title = "Linked List Cycle II"
+difficulty = "medium"
+description = """
+Return the node where a linked list cycle begins, or null when
+there is no cycle. Do not modify the list.
+"""
+tags = ["fast-and-slow-pointers", "linked-lists"]
+url = "https://leetcode.com/problems/linked-list-cycle-ii/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-fast-and-slow-pointers-003"
+title = "Middle of the Linked List"
+difficulty = "easy"
+description = """
+Return the middle node of a singly linked list. When its length
+is even, return the second of the two middle nodes.
+"""
+tags = ["fast-and-slow-pointers", "linked-lists"]
+url = "https://leetcode.com/problems/middle-of-the-linked-list/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-fast-and-slow-pointers-004"
+title = "Happy Number"
+difficulty = "easy"
+description = """
+Repeatedly replace a positive integer with the sum of the
+squares of its digits. Determine whether the process reaches one
+or enters a cycle.
+"""
+tags = ["fast-and-slow-pointers", "cycle-detection"]
+url = "https://leetcode.com/problems/happy-number/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-fast-and-slow-pointers-005"
+title = "Find the Duplicate Number"
+difficulty = "medium"
+description = """
+An array of n+1 integers contains values from 1 through n and
+exactly one repeated value. Find it without modifying the array
+and using constant extra space.
+"""
+tags = ["fast-and-slow-pointers", "cycle-detection"]
+url = "https://leetcode.com/problems/find-the-duplicate-number/"
+estimated_minutes = 30

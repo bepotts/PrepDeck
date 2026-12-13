@@ -1,0 +1,65 @@
+# Defines sliding window practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "sliding_window"
+
+[[question]]
+id = "dsa-sliding-window-001"
+title = "Minimum Size Subarray Sum"
+difficulty = "medium"
+description = """
+For a positive integer array and positive target, find the
+shortest contiguous subarray with sum at least the target.
+Return zero if none exists.
+"""
+tags = ["sliding-window", "arrays"]
+url = "https://leetcode.com/problems/minimum-size-subarray-sum/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-sliding-window-002"
+title = "Longest Repeating Character Replacement"
+difficulty = "medium"
+description = """
+Find the longest substring that can be made of a single repeated
+uppercase letter by replacing at most k characters.
+"""
+tags = ["sliding-window", "strings"]
+url = "https://leetcode.com/problems/longest-repeating-character-replacement/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-sliding-window-003"
+title = "Permutation in String"
+difficulty = "medium"
+description = """
+Determine whether the second lowercase string contains a
+contiguous substring that is a permutation of the first string.
+"""
+tags = ["sliding-window", "strings"]
+url = "https://leetcode.com/problems/permutation-in-string/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-sliding-window-004"
+title = "Find All Anagrams in a String"
+difficulty = "medium"
+description = """
+Return every starting index of a substring in s that contains
+exactly the same character frequencies as the pattern p.
+"""
+tags = ["sliding-window", "strings"]
+url = "https://leetcode.com/problems/find-all-anagrams-in-a-string/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-sliding-window-005"
+title = "Sliding Window Maximum"
+difficulty = "hard"
+description = """
+Return the maximum value in every contiguous window of size k as
+the window moves across an integer array.
+"""
+tags = ["sliding-window", "monotonic-queue"]
+url = "https://leetcode.com/problems/sliding-window-maximum/"
+estimated_minutes = 45

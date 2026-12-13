@@ -1,0 +1,2 @@
+# Verifies that directory validation ignores non-TOML files.
+This is not a question document.

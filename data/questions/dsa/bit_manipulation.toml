@@ -1,0 +1,64 @@
+# Defines bit manipulation practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "bit_manipulation"
+
+[[question]]
+id = "dsa-bit-manipulation-001"
+title = "Single Number"
+difficulty = "easy"
+description = """
+Every integer in an array appears twice except one. Find that
+unique value in linear time using constant extra space.
+"""
+tags = ["bit-manipulation", "xor"]
+url = "https://leetcode.com/problems/single-number/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-bit-manipulation-002"
+title = "Number of 1 Bits"
+difficulty = "easy"
+description = """
+Count the set bits in the binary representation of a positive
+integer.
+"""
+tags = ["bit-manipulation", "bit-counting"]
+url = "https://leetcode.com/problems/number-of-1-bits/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-bit-manipulation-003"
+title = "Counting Bits"
+difficulty = "easy"
+description = """
+For each integer from zero through n, return the number of set
+bits in its binary representation.
+"""
+tags = ["bit-manipulation", "dynamic-programming"]
+url = "https://leetcode.com/problems/counting-bits/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-bit-manipulation-004"
+title = "Reverse Bits"
+difficulty = "easy"
+description = """
+Reverse the order of all 32 bits in an unsigned integer and
+return the resulting unsigned value.
+"""
+tags = ["bit-manipulation", "bitwise"]
+url = "https://leetcode.com/problems/reverse-bits/"
+estimated_minutes = 15
+
+[[question]]
+id = "dsa-bit-manipulation-005"
+title = "Sum of Two Integers"
+difficulty = "medium"
+description = """
+Compute the sum of two integers without using the addition or
+subtraction operators.
+"""
+tags = ["bit-manipulation", "bitwise"]
+url = "https://leetcode.com/problems/sum-of-two-integers/"
+estimated_minutes = 30

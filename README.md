@@ -1,6 +1,6 @@
 # PrepDeck
 
-PrepDeck is a minimal Go application using the standard library. Its executable
+prepDeck is a Go CLI and terminal application. Its executable
 is named `prepdeck`.
 
 ## Requirements
@@ -13,6 +13,12 @@ is named `prepdeck`.
 ```sh
 go run ./cmd/prepdeck
 ```
+
+The default command shows help. Run `go run ./cmd/prepdeck tui` for the
+Bubble Tea UI or `go run ./cmd/prepdeck prompt` for a Huh form.
+
+The application uses Cobra for commands, Bubble Tea for terminal UI state,
+Bubbles for UI components, Lip Gloss for styling, and Huh for interactive forms.
 
 ## Build
 
@@ -35,6 +41,8 @@ The Makefile also provides `run`, `build`, and `clean` targets.
 
 ```text
 cmd/prepdeck/main.go  Application entry point
+internal/cli/        Cobra commands and Huh prompts
+internal/tui/        Bubble Tea UI with Bubbles and Lip Gloss
 go.mod               Module definition
 Makefile             Common development commands
 ```

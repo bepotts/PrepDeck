@@ -1,0 +1,67 @@
+# Defines divide and conquer practice questions with difficulty, tags, and source links.
+schema_version = 1
+category = "dsa"
+topic = "divide_and_conquer"
+
+[[question]]
+id = "dsa-divide-and-conquer-001"
+title = "Maximum Subarray"
+difficulty = "medium"
+description = """
+Find the largest sum of a nonempty contiguous subarray. Practice
+combining left, right, and crossing results in a divide-and-
+conquer solution.
+"""
+tags = ["divide-and-conquer", "arrays"]
+url = "https://leetcode.com/problems/maximum-subarray/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-divide-and-conquer-002"
+title = "Pow(x, n)"
+difficulty = "medium"
+description = """
+Compute x raised to an integer exponent n, including negative
+exponents. Repeatedly halve the exponent to achieve logarithmic
+work.
+"""
+tags = ["divide-and-conquer", "recursion"]
+url = "https://leetcode.com/problems/powx-n/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-divide-and-conquer-003"
+title = "Construct Binary Tree from Preorder and Inorder Traversal"
+difficulty = "medium"
+description = """
+Rebuild a binary tree from its preorder and inorder traversals.
+Assume all node values are unique.
+"""
+tags = ["divide-and-conquer", "trees"]
+url = "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-divide-and-conquer-004"
+title = "Different Ways to Add Parentheses"
+difficulty = "medium"
+description = """
+Given an expression of integers and addition, subtraction, or
+multiplication operators, return every result obtainable by
+parenthesizing it in all valid ways.
+"""
+tags = ["divide-and-conquer", "recursion"]
+url = "https://leetcode.com/problems/different-ways-to-add-parentheses/"
+estimated_minutes = 30
+
+[[question]]
+id = "dsa-divide-and-conquer-005"
+title = "Reverse Pairs"
+difficulty = "hard"
+description = """
+Count index pairs i less than j for which nums[i] is greater
+than twice nums[j]. Use a divide-and-conquer counting strategy.
+"""
+tags = ["divide-and-conquer", "merge-sort"]
+url = "https://leetcode.com/problems/reverse-pairs/"
+estimated_minutes = 45

@@ -1,0 +1,57 @@
+# Runs unit tests with race detection and checks Go formatting and static diagnostics.
+name: Unit tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Check formatting (Linux and macOS)
+        if: runner.os != 'Windows'
+        run: |
+          files=$(gofmt -l cmd internal)
+          if [ -n "$files" ]; then
+            printf 'Go files need formatting:\n%s\n' "$files"
+            exit 1
+          fi
+      - name: Check formatting (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          $files = gofmt -l cmd internal
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+          if ($files) {
+            Write-Output "Go files need formatting:"
+            Write-Output $files
+            exit 1
+          }
+      - name: Vet
+        run: go vet ./...
+      - name: Unit tests
+        run: go test -race "-coverprofile=coverage.out" ./...
+

@@ -1,0 +1,7 @@
+# Omits required question fields to test Question model validation.
+schema_version = 1
+category = "dsa"
+topic = "arrays"
+
+[[question]]
+id = "test-incomplete-001"
