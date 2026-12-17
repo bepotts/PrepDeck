@@ -1,4 +1,4 @@
-# Runs unit tests with race detection and checks Go formatting and static diagnostics.
+# Runs unit tests with race detection and checks coverage, formatting, and static diagnostics.
 name: Unit tests
 
 on:
@@ -53,5 +53,15 @@ jobs:
       - name: Vet
         run: go vet ./...
       - name: Unit tests
-        run: go test -race "-coverprofile=coverage.out" ./...
+        run: go test -race "-coverpkg=./..." "-coverprofile=coverage.out" ./...
+      - name: Require at least 80% statement coverage
+        shell: bash
+        run: |
+          go tool cover -func=coverage.out | awk '
+            $1 == "total:" { coverage = $NF + 0 }
+            END {
+              printf "Statement coverage: %.1f%% (minimum 80%%)\n", coverage
+              exit (coverage < 80)
+            }
+          '
 
