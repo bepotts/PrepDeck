@@ -8,3 +8,6 @@
 # Ignore SQLite database files
 *.sqlite
 *.db
+
+# Ignore IDE project files
+.idea/
