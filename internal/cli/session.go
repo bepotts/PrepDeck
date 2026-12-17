@@ -12,8 +12,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// newSessionCommand builds a command that persists a session before printing its questions.
-func newSessionCommand() *cobra.Command {
+// sessionCommand builds a command that persists a session before printing its questions.
+func sessionCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "session",
 		Short: "Resume an unfinished session or draw three questions for a new one",

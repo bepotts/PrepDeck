@@ -60,7 +60,7 @@ estimated_minutes = 15
 				t.Fatal(err)
 			}
 			var output bytes.Buffer
-			cmd := cli.NewCommand()
+			cmd := cli.RootCommand()
 			cmd.SetOut(&output)
 			cmd.SetArgs([]string{"check", path})
 			err := cmd.Execute()
@@ -74,7 +74,7 @@ estimated_minutes = 15
 		})
 	}
 	for _, args := range [][]string{{"check"}, {"check", "a", "b"}, {"check", filepath.Join(t.TempDir(), "missing.toml")}} {
-		cmd := cli.NewCommand()
+		cmd := cli.RootCommand()
 		cmd.SetArgs(args)
 		if err := cmd.Execute(); err == nil {
 			t.Fatalf("expected failure for %v", args)

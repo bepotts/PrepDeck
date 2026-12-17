@@ -1,5 +1,5 @@
 # This file provides commands for building, checking, migrating, and running prepDeck.
-.PHONY: run build test vet fmt check clean act-list act-build act-test act-security act-codeql act-release act-ci act-all
+.PHONY: run build test coverage coverage-html vet fmt check clean act-list act-build act-test act-security act-codeql act-release act-ci act-all
 .PHONY: migrate-diff migrate-preview migrate-apply migrate-status
 
 ATLAS ?= atlas
@@ -25,6 +25,15 @@ run:
 # Runs unit tests for every Go package.
 test:
 	go test ./...
+
+# Runs all tests and reports statement coverage, including tests in separate packages.
+coverage:
+	go test -coverpkg=./... -coverprofile=coverage.out ./...
+	go tool cover -func=coverage.out
+
+# Generates an HTML report from a fresh coverage run.
+coverage-html: coverage
+	go tool cover -html=coverage.out -o coverage.html
 
 # Checks every Go package for likely correctness bugs.
 vet:

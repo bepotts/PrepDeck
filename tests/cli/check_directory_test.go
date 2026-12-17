@@ -17,7 +17,7 @@ func TestCheckDirectory(t *testing.T) {
 	directory := filepath.Join("..", "test_files", "good")
 	for _, flag := range []string{"--directory", "-d"} {
 		var output bytes.Buffer
-		cmd := cli.NewCommand()
+		cmd := cli.RootCommand()
 		cmd.SetOut(&output)
 		cmd.SetArgs([]string{"check", flag, directory})
 		if err := cmd.Execute(); err != nil || !strings.Contains(output.String(), "2 TOML files") {
@@ -25,7 +25,7 @@ func TestCheckDirectory(t *testing.T) {
 		}
 	}
 	var output bytes.Buffer
-	cmd := cli.NewCommand()
+	cmd := cli.RootCommand()
 	cmd.SetOut(&output)
 	cmd.SetArgs([]string{"check", "-d", filepath.Join("..", "test_files", "bad")})
 	err := cmd.Execute()
@@ -39,7 +39,7 @@ func TestCheckDirectory(t *testing.T) {
 		{"check", "-d", directory, "extra.toml"},
 		{"check", "--directory="},
 	} {
-		command := cli.NewCommand()
+		command := cli.RootCommand()
 		command.SetArgs(args)
 		if err := command.Execute(); err == nil {
 			t.Fatalf("expected failure for %v", args)
@@ -65,7 +65,7 @@ func TestCheckDirectoryDuplicateIDs(t *testing.T) {
 	}
 	for _, flag := range []string{"-d", "--directory"} {
 		var output bytes.Buffer
-		cmd := cli.NewCommand()
+		cmd := cli.RootCommand()
 		cmd.SetOut(&output)
 		cmd.SetArgs([]string{"check", flag, directory})
 		err := cmd.Execute()

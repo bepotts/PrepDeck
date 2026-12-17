@@ -10,8 +10,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// newCompleteCommand builds a command for completing exactly one numbered question.
-func newCompleteCommand() *cobra.Command {
+// completeCommand builds a command for completing exactly one numbered question.
+func completeCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "complete <question-number>",
 		Short: "Mark a numbered question complete in the current unfinished session",

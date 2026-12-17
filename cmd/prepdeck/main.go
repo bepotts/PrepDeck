@@ -10,7 +10,7 @@ import (
 
 // main executes the CLI and exits with a nonzero status if a command fails.
 func main() {
-	if err := cli.NewCommand().Execute(); err != nil {
+	if err := cli.RootCommand().Execute(); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

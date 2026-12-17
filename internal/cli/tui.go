@@ -7,8 +7,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// newTUICommand builds the command that opens the prepDeck terminal UI.
-func newTUICommand() *cobra.Command {
+// tuiCommand builds the command that opens the prepDeck terminal UI.
+func tuiCommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "tui",
 		Short: "Open the prepDeck terminal UI",

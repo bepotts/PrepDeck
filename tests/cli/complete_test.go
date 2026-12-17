@@ -40,7 +40,7 @@ func TestCompleteCommand(t *testing.T) {
 	runComplete := func(args ...string) (string, error) {
 		t.Helper()
 		var output bytes.Buffer
-		cmd := cli.NewCommand()
+		cmd := cli.RootCommand()
 		cmd.SetOut(&output)
 		cmd.SetArgs(append([]string{"complete", "--database", path}, args...))
 		err := cmd.Execute()
@@ -78,7 +78,7 @@ func TestCompleteCommand(t *testing.T) {
 		t.Fatalf("wrong completion: %+v", first)
 	}
 	var display bytes.Buffer
-	show := cli.NewCommand()
+	show := cli.RootCommand()
 	show.SetOut(&display)
 	show.SetArgs([]string{"session", "--database", path})
 	if err := show.Execute(); err != nil {

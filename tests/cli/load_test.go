@@ -37,7 +37,7 @@ func TestLoadCommand(t *testing.T) {
 	runLoad := func(args ...string) (string, error) {
 		t.Helper()
 		var output bytes.Buffer
-		cmd := cli.NewCommand()
+		cmd := cli.RootCommand()
 		cmd.SetOut(&output)
 		cmd.SetArgs(append([]string{"load", "--database", path}, args...))
 		err := cmd.Execute()
@@ -115,7 +115,7 @@ func TestLoadCommand(t *testing.T) {
 // TestLoadValidatesBeforeOpeningDatabase verifies invalid input cannot create a database file.
 func TestLoadValidatesBeforeOpeningDatabase(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "missing.db")
-	cmd := cli.NewCommand()
+	cmd := cli.RootCommand()
 	cmd.SetArgs([]string{"load", "--database", path, "-d", filepath.Join("..", "test_files", "bad")})
 	if err := cmd.Execute(); err == nil || !strings.Contains(err.Error(), "schema_version") {
 		t.Fatalf("expected validation error: %v", err)
