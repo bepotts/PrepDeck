@@ -6,8 +6,8 @@ import (
 	"prepdeck/internal/draw"
 )
 
-// newDrawCommand builds the command for drawing one random question.
-func newDrawCommand() *cobra.Command {
+// drawCommand builds the command for drawing one random question.
+func drawCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "draw",
 		Short: "Draw a random question from the question bank",

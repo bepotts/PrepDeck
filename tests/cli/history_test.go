@@ -40,7 +40,7 @@ func TestHistoryCommand(t *testing.T) {
 	runHistory := func(args ...string) (string, error) {
 		t.Helper()
 		var output bytes.Buffer
-		cmd := cli.NewCommand()
+		cmd := cli.RootCommand()
 		cmd.SetOut(&output)
 		cmd.SetArgs(append([]string{"history", "--database", path}, args...))
 		err := cmd.Execute()

@@ -37,7 +37,7 @@ func TestDatabaseQuestionSelection(t *testing.T) {
 	runCommand := func(name string) (string, error) {
 		t.Helper()
 		var output bytes.Buffer
-		cmd := cli.NewCommand()
+		cmd := cli.RootCommand()
 		cmd.SetOut(&output)
 		cmd.SetArgs([]string{name, "--database", path})
 		err := cmd.Execute()
@@ -48,7 +48,7 @@ func TestDatabaseQuestionSelection(t *testing.T) {
 			t.Fatalf("expected empty database error for %s: %v", name, err)
 		}
 	}
-	loader := cli.NewCommand()
+	loader := cli.RootCommand()
 	loader.SetOut(&bytes.Buffer{})
 	loader.SetArgs([]string{"load", "--database", path, filepath.Join("..", "test_files", "good", "arrays.toml")})
 	if err := loader.Execute(); err != nil {

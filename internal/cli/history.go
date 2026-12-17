@@ -9,8 +9,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// newHistoryCommand builds a command that lists every saved session.
-func newHistoryCommand() *cobra.Command {
+// historyCommand builds a command that lists every saved session.
+func historyCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "history",
 		Short: "List all sessions, their completion status, and problem names",

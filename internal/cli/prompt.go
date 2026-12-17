@@ -8,8 +8,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// newPromptCommand builds the interactive preparation prompt command.
-func newPromptCommand() *cobra.Command {
+// promptCommand builds the interactive preparation prompt command.
+func promptCommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "prompt",
 		Short: "Try an interactive preparation prompt",

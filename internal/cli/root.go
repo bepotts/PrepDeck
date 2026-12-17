@@ -7,8 +7,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// NewCommand builds the prepDeck command tree.
-func NewCommand() *cobra.Command {
+// RootCommand builds the prepDeck command tree.
+func RootCommand() *cobra.Command {
 	root := &cobra.Command{
 		Use:           "prepdeck",
 		Version:       version.Version,
@@ -16,13 +16,13 @@ func NewCommand() *cobra.Command {
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
-	root.AddCommand(newDrawCommand())
-	root.AddCommand(newSessionCommand())
-	root.AddCommand(newHistoryCommand())
-	root.AddCommand(newCheckCommand())
-	root.AddCommand(newLoadCommand())
-	root.AddCommand(newCompleteCommand())
-	root.AddCommand(newTUICommand())
-	root.AddCommand(newPromptCommand())
+	root.AddCommand(drawCommand())
+	root.AddCommand(sessionCommand())
+	root.AddCommand(historyCommand())
+	root.AddCommand(checkCommand())
+	root.AddCommand(loadCommand())
+	root.AddCommand(completeCommand())
+	root.AddCommand(tuiCommand())
+	root.AddCommand(promptCommand())
 	return root
 }

@@ -34,7 +34,7 @@ func TestSessionCommand(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	loader := cli.NewCommand()
+	loader := cli.RootCommand()
 	loader.SetOut(&bytes.Buffer{})
 	loader.SetArgs([]string{"load", "--database", path, filepath.Join("..", "..", "data", "questions", "dsa", "bfs.toml")})
 	if err := loader.Execute(); err != nil {
@@ -44,7 +44,7 @@ func TestSessionCommand(t *testing.T) {
 	t.Chdir(t.TempDir())
 	t.Setenv("NO_COLOR", "1")
 	var output bytes.Buffer
-	cmd := cli.NewCommand()
+	cmd := cli.RootCommand()
 	cmd.SetOut(&output)
 	cmd.SetArgs([]string{"session", "--database", path})
 	if err := cmd.Execute(); err != nil {
@@ -86,7 +86,7 @@ func TestSessionCommand(t *testing.T) {
 	runSession := func(wantID int64, forceNew bool, wantMessage string) string {
 		t.Helper()
 		var result bytes.Buffer
-		command := cli.NewCommand()
+		command := cli.RootCommand()
 		command.SetOut(&result)
 		args := []string{"session", "--database", path}
 		if forceNew {

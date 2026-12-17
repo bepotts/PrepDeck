@@ -9,8 +9,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// newCheckCommand builds a command that validates a question file or directory.
-func newCheckCommand() *cobra.Command {
+// checkCommand builds a command that validates a question file or directory.
+func checkCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "check <file> | check --directory <path>",
 		Short: "Validate TOML question files against the question bank format",

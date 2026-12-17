@@ -11,8 +11,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// newLoadCommand builds the file and directory import command.
-func newLoadCommand() *cobra.Command {
+// loadCommand builds the file and directory import command.
+func loadCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "load <file> | load --directory <path>",
 		Short: "Validate and import TOML questions into the database",
