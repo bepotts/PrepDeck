@@ -1,5 +1,5 @@
 # This file provides commands for building, checking, migrating, and running prepDeck.
-.PHONY: run build test coverage coverage-html vet lint vuln fmt format-check check clean act-list act-build act-test act-security act-codeql act-release act-ci act-all
+.PHONY: run build test coverage coverage-html vet lint vuln verify-deps fmt format-check check clean act-list act-build act-test act-security act-codeql act-release act-ci act-all
 .PHONY: migrate-diff migrate-preview migrate-apply migrate-status
 
 ATLAS ?= atlas
@@ -48,6 +48,11 @@ lint:
 vuln:
 	go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 
+# Downloads module dependencies and verifies the module cache contents.
+verify-deps:
+	go mod download
+	go mod verify
+
 # Formats all Go source files in place.
 fmt:
 	gofmt -w .
@@ -60,8 +65,8 @@ format-check:
 		exit 1; \
 	fi
 
-# Runs formatting, static analysis, lint, and vulnerability checks.
-check: format-check vet lint vuln
+# Checks dependency integrity, formatting, static analysis, lint, and vulnerabilities.
+check: verify-deps format-check vet lint vuln
 
 # Generates a migration from sql/; override MIGRATION_NAME for subsequent changes.
 migrate-diff:
