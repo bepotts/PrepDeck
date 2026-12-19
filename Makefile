@@ -1,11 +1,13 @@
 # This file provides commands for building, checking, migrating, and running prepDeck.
 .PHONY: run build test coverage coverage-html vet lint vuln verify-deps fmt format-check check clean act-list act-build act-test act-security act-codeql act-release act-ci act-all
 .PHONY: migrate-diff migrate-preview migrate-apply migrate-status
+.PHONY: release-check release-snapshot
 
 ATLAS ?= atlas
 ATLAS_ENV ?= local
 MIGRATION_NAME ?= initial_schema
 STATICCHECK_VERSION := v0.8.2
+GORELEASER ?= goreleaser
 
 ACT ?= act
 # Uses Ubuntu 22.04 to avoid newer GNU tar syscall failures under AMD64 emulation.
@@ -103,6 +105,14 @@ act-security:
 # Runs CodeQL locally without uploading results; credentials can be supplied through act.
 act-codeql:
 	$(ACT) push -W .github/workflows/security.yml -j codeql $(ACT_FLAGS) $(ACT_ARGS)
+
+# Validates the GoReleaser configuration.
+release-check:
+	$(GORELEASER) check
+
+# Builds release archives and checksums locally without publishing.
+release-snapshot:
+	$(GORELEASER) release --snapshot --clean
 
 # Exercises release validation and packaging using a synthetic tag, without publishing.
 act-release:

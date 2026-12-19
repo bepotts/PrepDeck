@@ -23,6 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-go@v7
         with:
@@ -44,42 +45,18 @@ jobs:
         run: go test -race ./...
       - name: Scan dependencies
         run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
-      - name: Package binaries
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
-          CGO_ENABLED: '0'
-        run: |
-          mkdir -p dist
-          for target_os in linux darwin windows; do
-            for target_arch in amd64 arm64; do
-              binary=prepdeck
-              if [ "$target_os" = windows ]; then
-                binary=prepdeck.exe
-              fi
-              archive="prepdeck_${RELEASE_TAG}_${target_os}_${target_arch}"
-              staging="$RUNNER_TEMP/$archive"
-              mkdir -p "$staging"
-              GOOS="$target_os" GOARCH="$target_arch" go build -trimpath \
-                -ldflags "-s -w -X prepdeck/internal/version.Version=${RELEASE_TAG#v}" \
-                -o "$staging/$binary" ./cmd/prepdeck
-              if [ "$target_os" = windows ]; then
-                zip -j "dist/$archive.zip" "$staging/$binary"
-              else
-                tar -czf "dist/$archive.tar.gz" -C "$staging" "$binary"
-              fi
-            done
-          done
-          (cd dist && sha256sum ./*.tar.gz ./*.zip > checksums.txt)
+      - name: Install GoReleaser
+        uses: goreleaser/goreleaser-action@v7
+        with:
+          version: v2.20.0
+          install-only: true
+      - name: Validate GoReleaser configuration
+        run: make release-check
+      - name: Build release snapshot
+        if: ${{ env.ACT }}
+        run: make release-snapshot
       - name: Publish release
         if: ${{ !env.ACT }}
         env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          options=(--verify-tag --generate-notes --title "$RELEASE_TAG")
-          if [[ "$RELEASE_TAG" == *-* ]]; then
-            options+=(--prerelease)
-          fi
-          gh release create "$RELEASE_TAG" dist/* "${options[@]}"
-
+          GITHUB_TOKEN: ${{ github.token }}
+        run: goreleaser release --clean
