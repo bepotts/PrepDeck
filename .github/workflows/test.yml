@@ -1,4 +1,4 @@
-# Runs unit tests with race detection and checks coverage, formatting, and static diagnostics.
+# Runs race-enabled tests and checks coverage, formatting, static diagnostics, and vulnerabilities.
 name: Unit tests
 
 on:
@@ -32,16 +32,11 @@ jobs:
           cache-dependency-path: go.sum
       - name: Check formatting (Linux and macOS)
         if: runner.os != 'Windows'
-        run: |
-          files=$(gofmt -l cmd internal)
-          if [ -n "$files" ]; then
-            printf 'Go files need formatting:\n%s\n' "$files"
-            exit 1
-          fi
+        run: make format-check
       - name: Check formatting (Windows)
         if: runner.os == 'Windows'
         run: |
-          $files = gofmt -l cmd internal
+          $files = gofmt -l .
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
           }
@@ -52,6 +47,12 @@ jobs:
           }
       - name: Vet
         run: go vet ./...
+      - name: Lint with Staticcheck
+        if: runner.os == 'Linux'
+        run: make lint
+      - name: Check for Go vulnerabilities
+        if: runner.os == 'Linux'
+        run: make vuln
       - name: Unit tests
         run: go test -race "-coverpkg=./..." "-coverprofile=coverage.out" ./...
       - name: Require at least 80% statement coverage

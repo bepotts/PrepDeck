@@ -1,10 +1,11 @@
 # This file provides commands for building, checking, migrating, and running prepDeck.
-.PHONY: run build test coverage coverage-html vet fmt check clean act-list act-build act-test act-security act-codeql act-release act-ci act-all
+.PHONY: run build test coverage coverage-html vet lint vuln fmt format-check check clean act-list act-build act-test act-security act-codeql act-release act-ci act-all
 .PHONY: migrate-diff migrate-preview migrate-apply migrate-status
 
 ATLAS ?= atlas
 ATLAS_ENV ?= local
 MIGRATION_NAME ?= initial_schema
+STATICCHECK_VERSION := v0.8.2
 
 ACT ?= act
 # Uses Ubuntu 22.04 to avoid newer GNU tar syscall failures under AMD64 emulation.
@@ -39,14 +40,28 @@ coverage-html: coverage
 vet:
 	go vet ./...
 
+# Lints every Go package with the same pinned analyzer used in CI.
+lint:
+	go run honnef.co/go/tools/cmd/staticcheck@$(STATICCHECK_VERSION) ./...
+
+# Checks for known vulnerabilities reachable from prepDeck packages.
+vuln:
+	go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+
 # Formats all Go source files in place.
 fmt:
 	gofmt -w .
 
-# Formats source files, then runs static checks.
-check:
-	$(MAKE) fmt
-	$(MAKE) vet
+# Reports unformatted Go source without changing files.
+format-check:
+	@files=$$(gofmt -l .) || exit $$?; \
+	if [ -n "$$files" ]; then \
+		printf 'Go files need formatting:\n%s\n' "$$files"; \
+		exit 1; \
+	fi
+
+# Runs formatting, static analysis, lint, and vulnerability checks.
+check: format-check vet lint vuln
 
 # Generates a migration from sql/; override MIGRATION_NAME for subsequent changes.
 migrate-diff:
@@ -72,7 +87,7 @@ act-list:
 act-build:
 	$(ACT) push -W .github/workflows/build.yml -j build --matrix os:ubuntu-latest $(ACT_FLAGS) $(ACT_ARGS)
 
-# Runs formatting, vet, and race-enabled unit tests in Linux.
+# Runs formatting, vet, lint, vulnerability checks, and race-enabled unit tests in Linux.
 act-test:
 	$(ACT) push -W .github/workflows/test.yml -j test --matrix os:ubuntu-latest $(ACT_FLAGS) $(ACT_ARGS)
 
