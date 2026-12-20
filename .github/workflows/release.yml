@@ -1,4 +1,4 @@
-# Tests and packages tagged versions, then publishes binaries and checksums to GitHub Releases.
+# Tests, packages, and publishes version tags whose commits are on main.
 name: Release
 
 on:
@@ -14,8 +14,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  eligibility:
+    name: Check release eligibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      eligible: ${{ steps.eligibility.outputs.eligible }}
+    steps:
+      - uses: actions/checkout@v7
+        if: ${{ !env.ACT }}
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check whether the tag is on main
+        id: eligibility
+        run: |
+          if [[ "$ACT" == true ]]; then
+            echo 'eligible=true' >> "$GITHUB_OUTPUT"
+          else
+            git rev-parse --verify refs/remotes/origin/main >/dev/null
+            if git merge-base --is-ancestor HEAD refs/remotes/origin/main; then
+              echo 'eligible=true' >> "$GITHUB_OUTPUT"
+            else
+              status=$?
+              if [[ "$status" != 1 ]]; then
+                exit "$status"
+              fi
+              echo 'Tag is outside main history. Skipping release.'
+              echo 'eligible=false' >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
   release:
     name: Package and publish
+    needs: eligibility
+    if: needs.eligibility.outputs.eligible == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -60,3 +93,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: goreleaser release --clean
+      - name: Upload release artifact
+        if: ${{ !env.ACT }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: prepdeck-${{ github.ref_name }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/checksums.txt
+          if-no-files-found: error
+          compression-level: 0
