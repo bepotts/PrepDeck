@@ -92,6 +92,7 @@ jobs:
         if: ${{ !env.ACT }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          GORELEASER_CURRENT_TAG: ${{ github.ref_name }}
         run: goreleaser release --clean
       - name: Upload release artifact
         if: ${{ !env.ACT }}
