@@ -1,5 +1,6 @@
 # This file excludes build outputs, coverage artifacts, and local system files from Git.
 /bin/
+/dist/
 /coverage.out
 /coverage.html
 *.test

@@ -1,4 +1,4 @@
-# Tests and packages tagged versions, then publishes binaries and checksums to GitHub Releases.
+# Tests, packages, and publishes version tags whose commits are on main.
 name: Release
 
 on:
@@ -14,8 +14,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  eligibility:
+    name: Check release eligibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      eligible: ${{ steps.eligibility.outputs.eligible }}
+    steps:
+      - uses: actions/checkout@v7
+        if: ${{ !env.ACT }}
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check whether the tag is on main
+        id: eligibility
+        run: |
+          if [[ "$ACT" == true ]]; then
+            echo 'eligible=true' >> "$GITHUB_OUTPUT"
+          else
+            git rev-parse --verify refs/remotes/origin/main >/dev/null
+            if git merge-base --is-ancestor HEAD refs/remotes/origin/main; then
+              echo 'eligible=true' >> "$GITHUB_OUTPUT"
+            else
+              status=$?
+              if [[ "$status" != 1 ]]; then
+                exit "$status"
+              fi
+              echo 'Tag is outside main history. Skipping release.'
+              echo 'eligible=false' >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
   release:
     name: Package and publish
+    needs: eligibility
+    if: needs.eligibility.outputs.eligible == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -23,6 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-go@v7
         with:
@@ -44,42 +78,30 @@ jobs:
         run: go test -race ./...
       - name: Scan dependencies
         run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
-      - name: Package binaries
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
-          CGO_ENABLED: '0'
-        run: |
-          mkdir -p dist
-          for target_os in linux darwin windows; do
-            for target_arch in amd64 arm64; do
-              binary=prepdeck
-              if [ "$target_os" = windows ]; then
-                binary=prepdeck.exe
-              fi
-              archive="prepdeck_${RELEASE_TAG}_${target_os}_${target_arch}"
-              staging="$RUNNER_TEMP/$archive"
-              mkdir -p "$staging"
-              GOOS="$target_os" GOARCH="$target_arch" go build -trimpath \
-                -ldflags "-s -w -X prepdeck/internal/version.Version=${RELEASE_TAG#v}" \
-                -o "$staging/$binary" ./cmd/prepdeck
-              if [ "$target_os" = windows ]; then
-                zip -j "dist/$archive.zip" "$staging/$binary"
-              else
-                tar -czf "dist/$archive.tar.gz" -C "$staging" "$binary"
-              fi
-            done
-          done
-          (cd dist && sha256sum ./*.tar.gz ./*.zip > checksums.txt)
+      - name: Install GoReleaser
+        uses: goreleaser/goreleaser-action@v7
+        with:
+          version: v2.20.0
+          install-only: true
+      - name: Validate GoReleaser configuration
+        run: make release-check
+      - name: Build release snapshot
+        if: ${{ env.ACT }}
+        run: make release-snapshot
       - name: Publish release
         if: ${{ !env.ACT }}
         env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          options=(--verify-tag --generate-notes --title "$RELEASE_TAG")
-          if [[ "$RELEASE_TAG" == *-* ]]; then
-            options+=(--prerelease)
-          fi
-          gh release create "$RELEASE_TAG" dist/* "${options[@]}"
-
+          GITHUB_TOKEN: ${{ github.token }}
+          GORELEASER_CURRENT_TAG: ${{ github.ref_name }}
+        run: goreleaser release --clean
+      - name: Upload release artifact
+        if: ${{ !env.ACT }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: prepdeck-${{ github.ref_name }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/checksums.txt
+          if-no-files-found: error
+          compression-level: 0
