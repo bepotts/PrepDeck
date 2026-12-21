@@ -1,4 +1,4 @@
-# Packages prepDeck binaries and publishes archives and checksums for tagged releases.
+# Packages prepDeck binaries and publishes archives with signed checksums for tagged releases.
 version: 2
 project_name: prepdeck
 
@@ -26,6 +26,16 @@ archives:
 
 checksum:
   name_template: checksums.txt
+
+signs:
+  - cmd: cosign
+    artifacts: checksum
+    signature: "${artifact}.sigstore.json"
+    args:
+      - sign-blob
+      - --yes
+      - "--bundle=${signature}"
+      - "${artifact}"
 
 changelog:
   use: github-native

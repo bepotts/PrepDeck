@@ -110,9 +110,9 @@ act-codeql:
 release-check:
 	$(GORELEASER) check
 
-# Builds release archives and checksums locally without publishing.
+# Builds release archives and checksums locally without signing or publishing.
 release-snapshot:
-	$(GORELEASER) release --snapshot --clean
+	$(GORELEASER) release --snapshot --clean --skip=sign
 
 # Exercises release validation and packaging using a synthetic tag, without publishing.
 act-release:
