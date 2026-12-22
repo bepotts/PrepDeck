@@ -53,6 +53,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -88,6 +89,11 @@ jobs:
       - name: Build release snapshot
         if: ${{ env.ACT }}
         run: make release-snapshot
+      - name: Install Cosign
+        if: ${{ !env.ACT }}
+        uses: sigstore/cosign-installer@v4.1.4
+        with:
+          cosign-release: v3.1.7
       - name: Publish release
         if: ${{ !env.ACT }}
         env:
@@ -103,5 +109,6 @@ jobs:
             dist/*.tar.gz
             dist/*.zip
             dist/checksums.txt
+            dist/checksums.txt.sigstore.json
           if-no-files-found: error
           compression-level: 0
